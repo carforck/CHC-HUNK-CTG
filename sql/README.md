@@ -54,6 +54,8 @@ Con eso `MODO` pasa solo a `'supabase'`. La *anon key* es pública por diseño: 
 
    El SQL Editor tiene permisos totales, así que este cambio sí se permite. Desde ahí el admin nombra líderes desde el panel. Un líder no puede nombrar admins; solo otro admin.
 
+**Super administrador automático (`carforck@gmail.com`).** `schema.sql` incluye el trigger `miembros_zz_superadmin`: toda ficha con ese correo (sin importar mayúsculas) cuya cuenta en *Authentication* tenga ese mismo correo **confirmado** queda siempre con `rol = 'admin'` y `estado = 'oficial'` (al crearla y en cada actualización). Basta con registrarse en el portal con ese correo y confirmar el enlace. Si la base ya estaba creada antes de este cambio, corre una vez `sql/superadmin.sql` en el SQL Editor: es idempotente, instala el trigger y promueve la ficha si ya existe. (Escribir ese correo en otra ficha no da permisos: se valida contra la cuenta.)
+
 **Para probar con los datos de `seed.sql`:** crea en **Authentication → Users → Add user** las cuentas `lider@clubhunk.co`, `miembro@clubhunk.co` y `admin@clubhunk.co` (marca *Auto confirm*). Luego vuelve a correr el último bloque de `seed.sql` (el `update ... from auth.users`), que enlaza cada cuenta con su ficha por correo.
 
 Antes de abrir el registro real, borra los datos de ejemplo:

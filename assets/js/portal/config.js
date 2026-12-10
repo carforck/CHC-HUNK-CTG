@@ -7,8 +7,8 @@
 // La anon key es pública por diseño: la seguridad la ponen las políticas
 // RLS de la base de datos, no este archivo. NUNCA pongas aquí la service_role key.
 
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+export const SUPABASE_URL = 'https://ocyakcsnwsgscvpxolay.supabase.co';
+export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9jeWFrY3Nud3Nnc2N2cHhvbGF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MzUzNDYsImV4cCI6MjExMjUxMTM0Nn0.0RUTuOdv3Lxivm69VSddd1Pnt0HpaaHr1nD-FBodSys';
 
 /** 'demo' | 'supabase' — se decide solo según haya credenciales. */
 export const MODO = SUPABASE_URL && SUPABASE_ANON_KEY ? 'supabase' : 'demo';

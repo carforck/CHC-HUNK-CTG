@@ -13,26 +13,54 @@
   const hasIO = 'IntersectionObserver' in window;
   const passive = { passive: true };
 
-  /* ---------- 1. Reveal al scroll ---------- */
+  /* ---------- 1. Reveal al scroll ----------
+     Nunca oculta contenido (el CSS solo desplaza 18px lo marcado .reveal-pend).
+     Solo se marca lo que está bajo el pliegue; IO lo suelta y, por si IO no se dispara,
+     el listener de scroll (initScrollUI) llama a revisarReveal(). */
+  let pendientes = [];
+  function revisarReveal() {
+    if (!pendientes.length) return;
+    const lim = window.innerHeight * 0.95;
+    pendientes = pendientes.filter((el) => {
+      if (el.getBoundingClientRect().top < lim) { el.classList.add('is-visible'); return false; }
+      return true;
+    });
+  }
   function initReveal() {
-    const els = $$('[data-reveal]');
-    if (!els.length) return;
-    els.forEach((el) => {
+    if (reduce()) return;
+    const vh = window.innerHeight;
+    pendientes = $$('[data-reveal]').filter((el) => el.getBoundingClientRect().top > vh);
+    pendientes.forEach((el) => {
       const d = parseInt(el.dataset.delay, 10);
       if (d > 0) el.style.transitionDelay = d + 'ms';
+      el.classList.add('reveal-pend');
     });
-    if (reduce() || !hasIO) {
-      els.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
+    if (!hasIO || !pendientes.length) return;
     const io = new IntersectionObserver((entries, obs) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         e.target.classList.add('is-visible');
         obs.unobserve(e.target);
       });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
-    els.forEach((el) => io.observe(el));
+    }, { rootMargin: '0px 0px -5% 0px', threshold: 0 });
+    pendientes.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- 1b. Hero: respaldo JS del momento de scroll ----------
+     Con soporte de animation-timeline lo hace CSS. Sin él, se calcula --p aquí,
+     dentro del único listener rAF de initScrollUI. Con reduced-motion no se hace nada. */
+  let heroUpdate = null;
+  function initHero() {
+    const hero = $('.ed-hero');
+    if (!hero || reduce()) return;
+    if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) return;
+    doc.classList.add('hero-js');
+    heroUpdate = () => {
+      const r = hero.getBoundingClientRect();
+      const recorrido = (r.height - window.innerHeight) * 0.8;
+      const p = recorrido > 0 ? Math.min(Math.max(-r.top / recorrido, 0), 1) : 0;
+      hero.style.setProperty('--p', p.toFixed(4));
+    };
   }
 
   /* ---------- 2. Contadores ---------- */
@@ -90,6 +118,8 @@
 
     const update = () => {
       ticking = false;
+      if (heroUpdate) heroUpdate();
+      revisarReveal();
       const y = window.scrollY;
       const max = doc.scrollHeight - window.innerHeight;
       bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
@@ -263,17 +293,91 @@
     });
   }
 
+  /* ---------- 9. Carrusel horizontal [data-carrusel] (scroll-snap + botones + teclado + arrastre) ---------- */
+  function initCarrusel() {
+    $$('[data-carrusel]').forEach((raiz) => {
+      const vista = $('[data-carrusel-vista]', raiz);
+      const prev = $('[data-carrusel-prev]', raiz);
+      const next = $('[data-carrusel-next]', raiz);
+      if (!vista) return;
+      const conducta = () => (reduce() ? 'auto' : 'smooth');
+      const paso = () => {
+        const item = vista.querySelector('li');
+        if (!item) return vista.clientWidth * 0.8;
+        const gap = parseFloat(getComputedStyle(item.parentElement).columnGap) || 0;
+        return item.getBoundingClientRect().width + gap;
+      };
+      const mover = (dir) => vista.scrollBy({ left: dir * paso(), behavior: conducta() });
+
+      const estado = () => {
+        const max = vista.scrollWidth - vista.clientWidth - 2;
+        if (prev) prev.disabled = vista.scrollLeft <= 2;
+        if (next) next.disabled = vista.scrollLeft >= max;
+      };
+      if (prev) prev.addEventListener('click', () => mover(-1));
+      if (next) next.addEventListener('click', () => mover(1));
+      vista.addEventListener('scroll', () => requestAnimationFrame(estado), passive);
+      window.addEventListener('resize', estado, passive);
+      estado();
+
+      // Teclado: flechas, Inicio y Fin cuando la vista tiene el foco
+      vista.addEventListener('keydown', (e) => {
+        if (e.target !== vista) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); mover(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); mover(-1); }
+        else if (e.key === 'Home') { e.preventDefault(); vista.scrollTo({ left: 0, behavior: conducta() }); }
+        else if (e.key === 'End') { e.preventDefault(); vista.scrollTo({ left: vista.scrollWidth, behavior: conducta() }); }
+      });
+
+      // Arrastre con mouse (táctil ya desplaza de forma nativa)
+      let x0 = 0, s0 = 0, activo = false, movido = false;
+      vista.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        activo = true; movido = false; x0 = e.clientX; s0 = vista.scrollLeft;
+      });
+      vista.addEventListener('pointermove', (e) => {
+        if (!activo) return;
+        const dx = e.clientX - x0;
+        if (!movido && Math.abs(dx) > 5) {
+          movido = true;
+          vista.classList.add('is-drag');
+          try { vista.setPointerCapture(e.pointerId); } catch (_) { /* sin captura */ }
+        }
+        if (movido) vista.scrollLeft = s0 - dx;
+      });
+      const soltar = (e) => {
+        if (!activo) return;
+        activo = false;
+        if (!movido) return;
+        try { vista.releasePointerCapture(e.pointerId); } catch (_) { /* nada */ }
+        // Restaurar el snap y alinear a la tarjeta más cercana
+        const sl = vista.scrollLeft;
+        vista.classList.remove('is-drag');
+        vista.scrollLeft = sl;
+        const p = paso();
+        vista.scrollTo({ left: Math.round(sl / p) * p, behavior: conducta() });
+      };
+      vista.addEventListener('pointerup', soltar);
+      vista.addEventListener('pointercancel', soltar);
+      // Evita que un arrastre termine abriendo un enlace
+      vista.addEventListener('click', (e) => { if (movido) { e.preventDefault(); movido = false; } }, true);
+      vista.addEventListener('dragstart', (e) => e.preventDefault());
+    });
+  }
+
   let iniciado = false;
   function init() {
     if (iniciado) return;
     iniciado = true;
     initReveal();
+    initHero();
     initCounters();
     initScrollUI();
     initMenu();
     initScrollSpy();
     initParallax();
     initPointerFx();
+    initCarrusel();
   }
 
   // Con defer, esperamos a DOMContentLoaded para que feed.js ya haya montado su DOM

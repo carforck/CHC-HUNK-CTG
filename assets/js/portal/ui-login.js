@@ -21,9 +21,29 @@ function pintar(campoNombre, inputId, msg) {
 }
 function validarCorreo(v) { return reglas.requerido(v) || reglas.correo(v); }
 
+// Enlace de "recuperar contraseña" (Supabase añade #...type=recovery o ?type=recovery):
+// hay que pedir la nueva contraseña ANTES de mandar al panel.
+const enRecuperacion = /(^|[#&?])type=recovery\b/.test(location.hash + location.search);
+async function pedirNuevaPassword() {
+  for (let intento = 0; intento < 3; intento++) {
+    const nueva = window.prompt('Escribe tu nueva contraseña (mínimo 8 caracteres, con letras y números):');
+    if (nueva === null) return false;
+    try {
+      await auth.cambiarPassword(nueva);
+      toast('Listo: tu contraseña quedó actualizada.', 'ok', 5000);
+      return true;
+    } catch (err) {
+      toast(mensajeError(err), 'error', 6000);
+      if (err?.codigo === 'sin_sesion' || err?.code === 'sin_sesion') return false;
+    }
+  }
+  return false;
+}
+
 // Si ya hay sesión, directo al panel
 (async () => {
   try {
+    if (enRecuperacion && !(await pedirNuevaPassword())) return;
     const s = await auth.sesion();
     if (s && s.usuario) location.replace('panel.html');
   } catch { /* sin sesión */ }

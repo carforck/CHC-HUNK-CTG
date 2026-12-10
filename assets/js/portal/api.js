@@ -15,6 +15,7 @@
 //   auth.salir()                         -> void
 //   auth.sesion()                        -> { usuario, miembro } | null
 //   auth.recuperar(correo)               -> void
+//   auth.cambiarPassword(password)       -> void  (tras abrir el enlace de recuperación)
 //   miembros.actual()                    -> Miembro | null
 //   miembros.actualizar(id, cambios)     -> Miembro   (merge profundo; arreglos se reemplazan)
 //   miembros.listar({ estado?, busqueda? }) -> Miembro[]          (líder/admin)
@@ -72,7 +73,7 @@ function delegar(seccion, nombres) {
   return Object.freeze(obj);
 }
 
-export const auth = delegar('auth', ['registrar', 'ingresar', 'salir', 'sesion', 'recuperar']);
+export const auth = delegar('auth', ['registrar', 'ingresar', 'salir', 'sesion', 'recuperar', 'cambiarPassword']);
 export const miembros = delegar('miembros', ['actual', 'actualizar', 'listar', 'cambiarEstado', 'fichaEmergencia']);
 export const rodadas = delegar('rodadas', ['listar', 'crear', 'historialDe']);
 export const estadisticas = delegar('estadisticas', ['resumen']);

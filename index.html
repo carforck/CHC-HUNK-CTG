@@ -64,7 +64,7 @@
   <symbol id="b-gh" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.57.1.78-.25.78-.55v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></symbol>
 </svg>
 
-<!-- 1 · HEADER -->
+<!-- HEADER -->
 <header class="site-header" id="top-nav">
   <div class="contenedor site-header__in">
     <a class="marca" href="#inicio" aria-label="Club Hunk Cartagena, ir al inicio">
@@ -74,10 +74,10 @@
     <nav id="nav-menu" class="nav" aria-label="Principal">
       <ul class="nav__lista">
         <li><a href="#club">Club</a></li>
+        <li><a href="#maquinas">Máquinas</a></li>
         <li><a href="#rodadas">Rodadas</a></li>
         <li><a href="#feed">Comunidad</a></li>
         <li><a href="#aliados">Aliados</a></li>
-        <li><a href="#unete">Únete</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
       <div class="nav__acciones">
@@ -93,131 +93,144 @@
 
 <main id="contenido">
 
-<!-- 2 · HERO -->
-<section class="hero" id="inicio" aria-labelledby="hero-titulo">
-  <div class="hero__fondo" aria-hidden="true">
-    <img src="recursos/fotos/rodada-nocturna.webp" alt="" width="527" height="703" data-parallax="0.2" fetchpriority="high">
-  </div>
-  <div class="hero__overlay" aria-hidden="true"></div>
-  <div class="hero__cuadros" aria-hidden="true"></div>
-  <div class="contenedor hero__in">
-    <div class="hero__texto">
-      <p class="pill" data-reveal="down"><span class="punto-vivo" aria-hidden="true"></span>Cartagena · Colombia · Desde 2025</p>
-      <h1 id="hero-titulo" data-reveal="up" data-delay="100">
-        <span class="hero__l1">Rodamos juntos.</span>
-        <span class="hero__l2 cromo">Cartagena en dos ruedas,</span>
-        <span class="hero__l3">una sola familia.</span>
-      </h1>
-      <p class="hero__sub" data-reveal="up" data-delay="200">Somos el <strong>Club Hunk Cartagena</strong>: moteros que salen cada jueves y domingo a rodar seguros, con respeto y con el corazón puesto en el grupo. Si tienes moto y ganas de rodar, aquí tienes parche.</p>
-      <div class="hero__ctas" data-reveal="up" data-delay="300">
-        <a class="btn btn-cta btn-lg" href="portal/registro.html">Quiero ser parte <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-borde btn-lg btn-vidrio" href="#rodadas"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg>Ver rodadas</a>
+<!-- 1 · HERO EDITORIAL -->
+<section class="ed-hero" id="inicio" aria-labelledby="hero-titulo">
+  <!-- Momento de scroll: la foto arranca como tarjeta y crece al bajar (CSS scroll-driven; JS solo como respaldo). -->
+  <div class="ed-hero__escena">
+    <div class="ed-hero__fondo" aria-hidden="true"></div>
+    <figure class="ed-hero__foto">
+      <img src="recursos/fotos/rodada-nocturna.webp" alt="Rodada nocturna del club por las calles de Cartagena con las luces encendidas" width="527" height="703" fetchpriority="high">
+      <figcaption>Rodada nocturna · Cartagena</figcaption>
+    </figure>
+    <div class="ed-hero__velo" aria-hidden="true"></div>
+    <div class="contenedor ed-hero__capa">
+      <p class="ed-hero__meta"><span class="punto-vivo" aria-hidden="true"></span>Cartagena · Colombia · Desde 2025</p>
+      <h1 id="hero-titulo" class="ed-hero__titulo"><span>Rodamos</span><span class="cromo">juntos.</span></h1>
+      <div class="ed-hero__texto">
+        <p class="ed-hero__lema">Cartagena en dos ruedas, <em>una sola familia.</em></p>
+        <p class="hero__sub">Somos el <strong>Club Hunk Cartagena</strong>: moteros que salen cada jueves y domingo a rodar seguros, con respeto y con el corazón puesto en el grupo. Si tienes moto y ganas de rodar, aquí tienes parche.</p>
+        <div class="hero__ctas">
+          <a class="btn btn-cta btn-lg" href="portal/registro.html">Quiero ser parte <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-borde btn-lg btn-vidrio" href="#rodadas"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg>Ver rodadas</a>
+        </div>
       </div>
-      <ul class="hero__datos" data-reveal="fade" data-delay="400">
-        <li><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Jueves y domingos</li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Seguridad primero</li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>Familia CHC</li>
-      </ul>
-    </div>
-    <div class="hero__logo" data-reveal="zoom" data-delay="200">
-      <div class="hero__aro" aria-hidden="true"></div>
-      <img src="recursos/logo/club-hunk-logo-circular.webp" alt="Emblema del Club Hunk Cartagena: casco morado con alas rojas, cintas Racing y 2025" width="1279" height="1279">
     </div>
   </div>
-  <a class="hero__scroll" href="#lemas" aria-label="Bajar a la siguiente sección">
-    <span class="hero__raton" aria-hidden="true"><span></span></span>
-    <span class="hero__scroll-txt">Desliza</span>
-  </a>
 </section>
 
-<!-- 3 · MARQUEE -->
-<div class="marquee" id="lemas" aria-label="Lemas del club">
-  <div class="marquee__track">
-    <span>#cartacho</span><i aria-hidden="true"></i>
-    <span>#racing</span><i aria-hidden="true"></i>
-    <span>Rodadas jueves y domingos</span><i aria-hidden="true"></i>
-    <span>Desde 2025</span><i aria-hidden="true"></i>
-    <span>Sé parte de nuestro club</span><i aria-hidden="true"></i>
-    <span>Rodamos juntos</span><i aria-hidden="true"></i>
-    <span>Familia CHC</span><i aria-hidden="true"></i>
-    <span aria-hidden="true">#cartacho</span><i aria-hidden="true"></i>
-    <span aria-hidden="true">#racing</span><i aria-hidden="true"></i>
-    <span aria-hidden="true">Rodadas jueves y domingos</span><i aria-hidden="true"></i>
-    <span aria-hidden="true">Desde 2025</span><i aria-hidden="true"></i>
-    <span aria-hidden="true">Sé parte de nuestro club</span><i aria-hidden="true"></i>
-    <span aria-hidden="true">Rodamos juntos</span><i aria-hidden="true"></i>
-    <span aria-hidden="true">Familia CHC</span><i aria-hidden="true"></i>
-  </div>
-</div>
-
-<!-- 4 · CIFRAS -->
-<section class="cifras tema-claro" aria-labelledby="cifras-titulo">
+<!-- 2 · CLUB + ÚNETE -->
+<section class="seccion ed-club tema-claro" id="club" aria-labelledby="club-titulo">
   <div class="contenedor">
-    <h2 id="cifras-titulo" class="sr-only">El club en cifras</h2>
-    <ul class="cifras__grid">
-      <li class="cifra" data-reveal="up">
-        <span class="cifra__ico" aria-hidden="true"><svg><use href="#b-tt"/></svg></span>
-        <b class="cifra__num"><span data-count="1187" data-suffix="+">1187+</span></b>
-        <span class="cifra__lbl">seguidores en TikTok</span>
-      </li>
-      <li class="cifra" data-reveal="up" data-delay="100">
-        <span class="cifra__ico" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
-        <b class="cifra__num"><span data-count="3060" data-suffix="+">3060+</span></b>
-        <span class="cifra__lbl">me gusta en nuestros videos</span>
-      </li>
-      <li class="cifra" data-reveal="up" data-delay="200">
-        <span class="cifra__ico" aria-hidden="true"><svg><use href="#i-route"/></svg></span>
-        <b class="cifra__num"><span data-count="2">2</span></b>
-        <span class="cifra__lbl">rodadas oficiales por semana</span>
-      </li>
-      <li class="cifra" data-reveal="up" data-delay="300">
-        <span class="cifra__ico" aria-hidden="true"><svg><use href="#i-flag"/></svg></span>
-        <b class="cifra__num"><span data-count="2025" data-sin-miles>2025</span></b>
-        <span class="cifra__lbl">año de fundación</span>
-      </li>
+    <div class="ed-club__grid">
+      <div class="ed-club__texto">
+        <p class="eyebrow" data-reveal="fade">Quiénes somos</p>
+        <h2 id="club-titulo" data-reveal="up">Más que un club de motos: <span class="grad-txt">una hermosa familia</span></h2>
+        <p class="lead">Nacimos en 2025 de algo simple: las ganas de rodar en grupo por Cartagena. Hoy somos un parche de pilotos Hunk (y amigos de otras motos) que comparte rodadas nocturnas, miradores, viajes, jerseys oficiales y, sobre todo, el compromiso de cuidarnos en la vía.</p>
+        <ul class="ed-valores">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><div><h3>Familia</h3><p>Aquí nadie rueda solo. Nos conocemos, nos esperamos y celebramos juntos.</p></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Seguridad</h3><p>Casco, equipo y formación. Rodamos con orden, señas y líderes de rodada.</p></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg><div><h3>Respeto</h3><p>Por la vía, por los peatones, por los demás moteros y por la ciudad.</p></div></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><div><h3>Apoyo a emprendedores</h3><p>Impulsamos los negocios de nuestros miembros y aliados locales.</p></div></li>
+        </ul>
+      </div>
+      <div class="ed-club__media" data-reveal="fade">
+        <figure><img src="recursos/fotos/integrantes.webp" alt="Integrantes del Club Hunk Cartagena posando juntos con sus motos" width="525" height="703" loading="lazy"></figure>
+        <figure><img src="recursos/fotos/miembro-casco.webp" alt="Miembro del club con su casco puesto, listo para rodar" width="525" height="703" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <section class="ed-unete" id="unete" aria-labelledby="unete-titulo">
+      <div class="ed-cuadros" aria-hidden="true"></div>
+      <p class="eyebrow">¿Quieres hacer parte?</p>
+      <h3 id="unete-titulo" class="ed-titulo">¿Por qué unirte al <span class="cromo">CHC</span>?</h3>
+      <p class="ed-unete__lead">Si quieres hacer parte de esta hermosa familia, este es tu camino. Sin vueltas, sin letra pequeña.</p>
+      <ul class="ed-beneficios">
+        <li><h4><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg>Rodadas con parche</h4><p>Dos salidas oficiales por semana y viajes planeados en grupo.</p></li>
+        <li><h4><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Rodar más seguro</h4><p>Líderes de rodada, señas y formación de la Academia CHC.</p></li>
+        <li><h4><svg class="ico" aria-hidden="true"><use href="#i-shirt"/></svg>Jersey oficial</h4><p>Lleva los colores del club cuando pases a miembro oficial.</p></li>
+        <li><h4><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>Red de apoyo</h4><p>Contactos, emprendimientos aliados y una familia que responde.</p></li>
+      </ul>
+      <h4 class="ed-ruta__titulo">La ruta del aspirante</h4>
+      <ol class="ed-ruta">
+        <li><span class="ed-ruta__n" aria-hidden="true">01</span><b>Escríbenos</b><p>Llena la solicitud en la web o escríbenos por DM en TikTok o Instagram.</p></li>
+        <li><span class="ed-ruta__n" aria-hidden="true">02</span><b>Rueda con nosotros</b><p>Te sumas a las rodadas como aspirante y conoces al grupo en la vía.</p></li>
+        <li><span class="ed-ruta__n" aria-hidden="true">03</span><b>Revisión de líderes</b><p>Los líderes valoran tu compromiso, actitud y asistencia.</p></li>
+        <li><span class="ed-ruta__n" aria-hidden="true">04</span><b>Recibe tu jersey</b><p>Bienvenido a la familia: eres miembro oficial del Club Hunk Cartagena.</p></li>
+      </ol>
+      <div class="ed-unete__cta">
+        <a class="btn btn-cta btn-lg" href="portal/registro.html">Llenar mi solicitud <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span>Toma menos de 5 minutos · Sin costo</span>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- 3 · NUESTRAS MÁQUINAS -->
+<section class="seccion ed-maq" id="maquinas" aria-labelledby="maquinas-titulo" data-carrusel>
+  <div class="contenedor ed-maq__head">
+    <header class="sec-head">
+      <p class="eyebrow" data-reveal="fade">Nuestras máquinas</p>
+      <h2 id="maquinas-titulo" data-reveal="up">De la 115R a la <span class="grad-txt">160R 4V</span></h2>
+      <p class="lead">En el club rodamos modelos Hunk desde la 115R hasta la 160R 4V. Estos son sus datos principales.</p>
+    </header>
+    <div class="ed-maq__ctrl">
+      <span class="ed-maq__pista-hint" aria-hidden="true">Arrastra para explorar</span>
+      <button class="ed-maq__btn ed-maq__btn--prev" type="button" aria-label="Modelo anterior" aria-controls="maquinas-vista" data-carrusel-prev><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="ed-maq__btn" type="button" aria-label="Modelo siguiente" aria-controls="maquinas-vista" data-carrusel-next><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+  <!-- Fotos reales: cuando lleguen las fotos de las motos de los miembros, va una <figure> con <img loading="lazy">
+       al inicio de cada <article class="maq"> (recursos/fotos/motos/<modelo>.webp). No usar fotos, logos ni videos de Hero. -->
+  <div class="ed-maq__vista" id="maquinas-vista" role="region" aria-roledescription="carrusel" aria-label="Modelos Hunk del club. Usa las flechas del teclado para desplazarte" tabindex="0" data-carrusel-vista>
+    <ul class="ed-maq__pista">
+        <li class="maq maq--sin">
+          <article aria-labelledby="maq-115r">
+            <p class="maq__sin">Modelo anterior</p>
+            <h3 id="maq-115r">Hunk 115R</h3>
+            <p class="maq__nota">Ficha por confirmar con el club</p>
+            <div class="ed-cuadros ed-cuadros--fina" aria-hidden="true"></div>
+          </article>
+        </li>
+        <li class="maq">
+          <article aria-labelledby="maq-125r">
+            <p class="maq__cc"><b>124,7</b><span>cc</span></p>
+            <h3 id="maq-125r">Hunk 125R</h3>
+            <dl class="maq__datos"><div><dt>Potencia</dt><dd>10,72 hp @8250 rpm</dd></div><div><dt>Torque</dt><dd>10,4 Nm @6500 rpm</dd></div><div><dt>Frenos</dt><dd>ABS monocanal, disco 276&nbsp;mm</dd></div><div><dt>Peso</dt><dd>133 kg</dd></div></dl>
+            <a class="maq__ficha" href="https://heromotos.com.co/urbanas/hunk-125r/" target="_blank" rel="noopener">Ficha oficial ↗<span class="sr-only"> de la Hunk 125R (se abre en otra pestaña)</span></a>
+          </article>
+        </li>
+        <li class="maq">
+          <article aria-labelledby="maq-150xt">
+            <p class="maq__cc"><b>149,2</b><span>cc</span></p>
+            <h3 id="maq-150xt">Hunk 150 XT</h3>
+            <dl class="maq__datos"><div><dt>Potencia</dt><dd>14,2 hp @8500 rpm</dd></div><div><dt>Torque</dt><dd>12,6 Nm @6500 rpm</dd></div><div><dt>Frenos</dt><dd>Disco 276&nbsp;mm</dd></div><div><dt>Peso</dt><dd>146 kg</dd></div></dl>
+            <a class="maq__ficha" href="https://heromotos.com.co/urbanas/hunk-150-xt/" target="_blank" rel="noopener">Ficha oficial ↗<span class="sr-only"> de la Hunk 150 XT (se abre en otra pestaña)</span></a>
+          </article>
+        </li>
+        <li class="maq">
+          <article aria-labelledby="maq-160r">
+            <p class="maq__cc"><b>163</b><span>cc</span></p>
+            <h3 id="maq-160r">Hunk 160R</h3>
+            <dl class="maq__datos"><div><dt>Potencia</dt><dd>15 hp @8500 rpm</dd></div><div><dt>Torque</dt><dd>14 Nm @6500 rpm</dd></div><div><dt>Frenos</dt><dd>ABS monocanal, disco 276&nbsp;mm</dd></div><div><dt>Peso</dt><dd>139,5 kg</dd></div></dl>
+            <a class="maq__ficha" href="https://heromotos.com.co/urbanas/hunk-160r/" target="_blank" rel="noopener">Ficha oficial ↗<span class="sr-only"> de la Hunk 160R (se abre en otra pestaña)</span></a>
+          </article>
+        </li>
+        <li class="maq">
+          <article aria-labelledby="maq-160r4v">
+            <p class="maq__cc"><b>163,24</b><span>cc</span></p>
+            <h3 id="maq-160r4v">Hunk 160R 4V</h3>
+            <dl class="maq__datos"><div><dt>Potencia</dt><dd>16,6 hp @8500 rpm</dd></div><div><dt>Torque</dt><dd>14,6 Nm @6500 rpm</dd></div><div><dt>Frenos</dt><dd>ABS monocanal, disco 276&nbsp;mm</dd></div><div><dt>Peso</dt><dd>146 kg</dd></div></dl>
+            <a class="maq__ficha" href="https://heromotos.com.co/urbanas/hunk-160r-4v/" target="_blank" rel="noopener">Ficha oficial ↗<span class="sr-only"> de la Hunk 160R 4V (se abre en otra pestaña)</span></a>
+          </article>
+        </li>
     </ul>
   </div>
-</section>
-
-<!-- 5 · EL CLUB -->
-<section class="seccion club" id="club" aria-labelledby="club-titulo">
-  <div class="contenedor club__grid">
-    <div class="club__media" data-reveal="left">
-      <figure class="club__foto club__foto--a">
-        <img src="recursos/fotos/integrantes.webp" alt="Integrantes del Club Hunk Cartagena posando juntos con sus motos" width="525" height="703" loading="lazy">
-      </figure>
-      <figure class="club__foto club__foto--b">
-        <img src="recursos/fotos/miembro-casco.webp" alt="Miembro del club con su casco puesto, listo para rodar" width="525" height="703" loading="lazy">
-      </figure>
-      <div class="club__sello" aria-hidden="true"><b>CHC</b><small>Est. 2025</small></div>
-    </div>
-    <div class="club__texto">
-      <p class="eyebrow" data-reveal="fade">Quiénes somos</p>
-      <h2 id="club-titulo" data-reveal="up">Más que un club de motos: <span class="grad-txt">una hermosa familia</span></h2>
-      <p class="lead" data-reveal="up" data-delay="100">Nacimos en 2025 de algo simple: las ganas de rodar en grupo por Cartagena. Hoy somos un parche de pilotos Hunk (y amigos de otras motos) que comparte rodadas nocturnas, miradores, viajes, jerseys oficiales y, sobre todo, el compromiso de cuidarnos en la vía.</p>
-      <ul class="valores">
-        <li class="valor" data-reveal="up" data-delay="100">
-          <span class="valor__ico" aria-hidden="true"><svg><use href="#i-users"/></svg></span>
-          <div><h3>Familia</h3><p>Aquí nadie rueda solo. Nos conocemos, nos esperamos y celebramos juntos.</p></div>
-        </li>
-        <li class="valor" data-reveal="up" data-delay="200">
-          <span class="valor__ico valor__ico--rojo" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
-          <div><h3>Seguridad</h3><p>Casco, equipo y formación. Rodamos con orden, señas y líderes de rodada.</p></div>
-        </li>
-        <li class="valor" data-reveal="up" data-delay="300">
-          <span class="valor__ico" aria-hidden="true"><svg><use href="#i-hand"/></svg></span>
-          <div><h3>Respeto</h3><p>Por la vía, por los peatones, por los demás moteros y por la ciudad.</p></div>
-        </li>
-        <li class="valor" data-reveal="up" data-delay="400">
-          <span class="valor__ico valor__ico--rojo" aria-hidden="true"><svg><use href="#i-cart"/></svg></span>
-          <div><h3>Apoyo a emprendedores</h3><p>Impulsamos los negocios de nuestros miembros y aliados locales.</p></div>
-        </li>
-      </ul>
-    </div>
+  <div class="contenedor">
+    <p class="ed-maq__fuente">Datos: <a href="https://heromotos.com.co/" target="_blank" rel="noopener">heromotos.com.co</a>. Club independiente: no somos Hero ni hablamos en su nombre.</p>
   </div>
 </section>
 
-<!-- 6 · RODADAS -->
+<!-- 4 · RODADAS -->
 <section class="seccion rodadas tema-claro" id="rodadas" aria-labelledby="rodadas-titulo">
   <div class="franja-cuadros" aria-hidden="true"></div>
   <div class="contenedor">
@@ -297,60 +310,21 @@
   </div>
 </section>
 
-<!-- 7 · ÚNETE -->
-<section class="seccion unete" id="unete" aria-labelledby="unete-titulo">
-  <div class="unete__brillo" aria-hidden="true"></div>
+<!-- 5 · CIFRAS -->
+<section class="ed-cifras" aria-labelledby="cifras-titulo">
+  <div class="ed-cuadros" aria-hidden="true"></div>
   <div class="contenedor">
-    <header class="sec-head">
-      <p class="eyebrow" data-reveal="fade">¿Quieres hacer parte?</p>
-      <h2 id="unete-titulo" data-reveal="up">¿Por qué unirte al <span class="cromo">CHC</span>?</h2>
-      <p class="lead" data-reveal="up" data-delay="100">Si quieres hacer parte de esta hermosa familia, este es tu camino. Sin vueltas, sin letra pequeña.</p>
-    </header>
-
-    <ul class="beneficios">
-      <li data-reveal="up"><span class="beneficio__ico" aria-hidden="true"><svg><use href="#i-route"/></svg></span><h3>Rodadas con parche</h3><p>Dos salidas oficiales por semana y viajes planeados en grupo.</p></li>
-      <li data-reveal="up" data-delay="100"><span class="beneficio__ico" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><h3>Rodar más seguro</h3><p>Líderes de rodada, señas y formación de la Academia CHC.</p></li>
-      <li data-reveal="up" data-delay="200"><span class="beneficio__ico" aria-hidden="true"><svg><use href="#i-shirt"/></svg></span><h3>Jersey oficial</h3><p>Lleva los colores del club cuando pases a miembro oficial.</p></li>
-      <li data-reveal="up" data-delay="300"><span class="beneficio__ico" aria-hidden="true"><svg><use href="#i-cart"/></svg></span><h3>Red de apoyo</h3><p>Contactos, emprendimientos aliados y una familia que responde.</p></li>
+    <h2 id="cifras-titulo" class="sr-only">El club en cifras</h2>
+    <ul class="ed-cifras__lista">
+      <li data-reveal="fade"><b><span data-count="1187" data-suffix="+">1187+</span></b><small>seguidores en TikTok</small></li>
+      <li data-reveal="fade" data-delay="100"><b><span data-count="3060" data-suffix="+">3060+</span></b><small>me gusta en nuestros videos</small></li>
+      <li data-reveal="fade" data-delay="200"><b><span data-count="2">2</span></b><small>rodadas oficiales por semana</small></li>
+      <li data-reveal="fade" data-delay="300"><b><span data-count="2025" data-sin-miles>2025</span></b><small>año de fundación</small></li>
     </ul>
-
-    <div class="ruta">
-      <h3 class="ruta__titulo" data-reveal="up">La ruta del aspirante</h3>
-      <ol class="ruta__pasos">
-        <li class="paso" data-reveal="up">
-          <span class="paso__num">01</span>
-          <span class="paso__ico" aria-hidden="true"><svg><use href="#i-edit"/></svg></span>
-          <h4>Escríbenos</h4>
-          <p>Llena la solicitud en la web o escríbenos por DM en TikTok o Instagram.</p>
-        </li>
-        <li class="paso" data-reveal="up" data-delay="120">
-          <span class="paso__num">02</span>
-          <span class="paso__ico" aria-hidden="true"><svg><use href="#i-helmet"/></svg></span>
-          <h4>Rueda con nosotros</h4>
-          <p>Te sumas a las rodadas como aspirante y conoces al grupo en la vía.</p>
-        </li>
-        <li class="paso" data-reveal="up" data-delay="240">
-          <span class="paso__num">03</span>
-          <span class="paso__ico" aria-hidden="true"><svg><use href="#i-users"/></svg></span>
-          <h4>Revisión de líderes</h4>
-          <p>Los líderes valoran tu compromiso, actitud y asistencia.</p>
-        </li>
-        <li class="paso paso--meta" data-reveal="up" data-delay="360">
-          <span class="paso__num">04</span>
-          <span class="paso__ico" aria-hidden="true"><svg><use href="#i-shirt"/></svg></span>
-          <h4>Recibe tu jersey</h4>
-          <p>Bienvenido a la familia: eres miembro oficial del Club Hunk Cartagena.</p>
-        </li>
-      </ol>
-      <div class="ruta__cta" data-reveal="zoom">
-        <a class="btn btn-cta btn-lg" href="portal/registro.html">Llenar mi solicitud <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <span class="ruta__nota">Toma menos de 5 minutos · Sin costo</span>
-      </div>
-    </div>
   </div>
 </section>
 
-<!-- 8 · YA ERES DEL CLUB -->
+<!-- 6 · PORTAL DE MIEMBROS -->
 <section class="seccion miembros tema-claro" id="miembros" aria-labelledby="miembros-titulo">
   <div class="contenedor miembros__grid">
     <div class="miembros__texto">
@@ -392,100 +366,56 @@
   </div>
 </section>
 
-<!-- 9 · GALERÍA -->
-<section class="seccion galeria" id="galeria" aria-labelledby="galeria-titulo">
-  <div class="contenedor">
-    <header class="sec-head">
-      <p class="eyebrow" data-reveal="fade">Galería</p>
-      <h2 id="galeria-titulo" data-reveal="up">Así se vive el <span class="cromo">CHC</span></h2>
-    </header>
-    <div class="mosaico">
-      <figure class="mosaico__item mosaico__item--alto" data-reveal="zoom">
-        <img src="recursos/fotos/rodada-nocturna.webp" alt="Rodada nocturna del club por las calles de Cartagena con las luces encendidas" width="527" height="703" loading="lazy">
-        <figcaption>Rodadas nocturnas</figcaption>
-      </figure>
-      <figure class="mosaico__item" data-reveal="zoom" data-delay="100">
-        <img src="recursos/fotos/rodada-grupo.webp" alt="Grupo de motos Hunk del club detenido durante una rodada" width="524" height="703" loading="lazy">
-        <figcaption>En grupo, siempre</figcaption>
-      </figure>
-      <figure class="mosaico__item mosaico__item--logo" data-reveal="zoom" data-delay="200">
-        <img src="recursos/logo/club-hunk-logo-circular.webp" alt="Logo circular del Club Hunk Cartagena" width="1279" height="1279" loading="lazy">
-        <figcaption>Est. 2025</figcaption>
-      </figure>
-      <figure class="mosaico__item" data-reveal="zoom" data-delay="300">
-        <img src="recursos/fotos/integrantes.webp" alt="Integrantes del club reunidos tras una rodada" width="525" height="703" loading="lazy">
-        <figcaption>La familia</figcaption>
-      </figure>
-      <figure class="mosaico__item mosaico__item--ancho" data-reveal="zoom" data-delay="400">
-        <img src="recursos/fotos/miembro-casco.webp" alt="Miembro del club con casco, preparado para salir a rodar" width="525" height="703" loading="lazy">
-        <figcaption>Casco siempre</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- 10 · FEED -->
-<section id="feed" class="seccion feed tema-claro" aria-labelledby="feed-titulo">
+<!-- 7 · ASÍ SE VIVE EL CHC (feed de redes) -->
+<section id="feed" class="seccion feed ed-comunidad" aria-labelledby="feed-titulo">
   <div class="contenedor">
     <header class="sec-head">
       <p class="eyebrow" data-reveal="fade">Comunidad</p>
-      <h2 id="feed-titulo" data-reveal="up">Lo último en <span class="grad-txt">nuestras redes</span></h2>
+      <h2 id="feed-titulo" data-reveal="up">Así se vive el <span class="cromo">CHC</span></h2>
       <p class="lead" data-reveal="up" data-delay="100">Rodadas, entregas de jerseys, miradores y más. Videos con más de 12.6K vistas en TikTok. Síguenos y no te pierdas la próxima.</p>
     </header>
     <div id="feed-root"></div>
   </div>
 </section>
 
-<!-- 11 · ALIADOS -->
-<section class="seccion aliados" id="aliados" aria-labelledby="aliados-titulo">
-  <div class="contenedor">
-    <header class="sec-head">
+<!-- 8 · ALIADOS + ACADEMIA -->
+<div class="seccion ed-red tema-claro">
+  <div class="contenedor ed-red__grid">
+    <section id="aliados" aria-labelledby="aliados-titulo">
       <p class="eyebrow" data-reveal="fade">Aliados y emprendimientos</p>
       <h2 id="aliados-titulo" data-reveal="up">Rodamos y <span class="cromo">nos apoyamos</span></h2>
-      <p class="lead" data-reveal="up" data-delay="100">Creemos en el talento local. Estos son los emprendimientos que caminan (y ruedan) con nosotros.</p>
-    </header>
-    <div class="aliados__grid">
-      <article class="aliado" data-reveal="left">
-        <div class="aliado__logo aliado__logo--fresh" aria-hidden="true"><svg><use href="#i-juice"/></svg></div>
-        <div class="aliado__info">
-          <span class="aliado__cat">Jugos y frutas</span>
+      <p class="lead">Creemos en el talento local. Estos son los emprendimientos que caminan (y ruedan) con nosotros.</p>
+      <ul class="ed-red__lista">
+        <li>
+          <span class="ed-red__cat">Jugos y frutas</span>
           <h3>Natural Fresh Ctg</h3>
           <p>Jugos naturales y frutas frescas para recargar energía después de cada rodada. Como decimos en el club: <em>“Todos pa' Natural Fresh Ctg”</em>.</p>
-          <span class="aliado__tag"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Aliado oficial</span>
-        </div>
-      </article>
-      <article class="aliado aliado--vacio" data-reveal="right">
-        <div class="aliado__logo" aria-hidden="true"><svg><use href="#i-plus"/></svg></div>
-        <div class="aliado__info">
-          <span class="aliado__cat">Vitrina para miembros</span>
+          <span class="ed-red__tag"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Aliado oficial</span>
+        </li>
+        <li>
+          <span class="ed-red__cat">Vitrina para miembros</span>
           <h3>Tu emprendimiento aquí</h3>
           <p>¿Eres del club y tienes un negocio? Lo mostramos en nuestra vitrina con foto, descripción y contacto directo, previa aprobación de los líderes.</p>
           <a class="enlace-flecha" href="portal/">Postula tu emprendimiento <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 12 · ACADEMIA -->
-<section class="seccion academia tema-claro" id="academia" aria-labelledby="academia-titulo">
-  <div class="contenedor academia__grid">
-    <div class="academia__texto">
+        </li>
+      </ul>
+    </section>
+    <section id="academia" aria-labelledby="academia-titulo">
       <p class="eyebrow" data-reveal="fade">Academia CHC</p>
       <h2 id="academia-titulo" data-reveal="up">Rodar seguros <span class="grad-txt">también se aprende</span></h2>
-      <p class="lead" data-reveal="up" data-delay="100">La seguridad no es un discurso: es parte de cada rodada. En la Academia CHC compartimos lo que sabemos para volver todos a casa.</p>
-      <a class="btn btn-primario" href="portal/" data-reveal="up" data-delay="200"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Ver capacitaciones</a>
-    </div>
-    <ul class="modulos">
-      <li data-reveal="up"><span class="modulo__n">01</span><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><h3>Señas de grupo</h3><p>Cómo comunicarnos en caravana sin hablar.</p></li>
-      <li data-reveal="up" data-delay="100"><span class="modulo__n">02</span><svg class="ico" aria-hidden="true"><use href="#i-helmet"/></svg><h3>Equipo de protección</h3><p>Casco certificado, guantes, chaqueta y botas.</p></li>
-      <li data-reveal="up" data-delay="200"><span class="modulo__n">03</span><svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg><h3>Primeros auxilios</h3><p>Qué hacer (y qué no) ante una caída.</p></li>
-      <li data-reveal="up" data-delay="300"><span class="modulo__n">04</span><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg><h3>Mecánica básica</h3><p>Revisión pre-rodada: llantas, frenos, luces y cadena.</p></li>
-    </ul>
+      <p class="lead">La seguridad no es un discurso: es parte de cada rodada. En la Academia CHC compartimos lo que sabemos para volver todos a casa.</p>
+      <ol class="ed-red__lista ed-modulos">
+        <li><span class="ed-modulos__n" aria-hidden="true">01</span><h3>Señas de grupo</h3><p>Cómo comunicarnos en caravana sin hablar.</p></li>
+        <li><span class="ed-modulos__n" aria-hidden="true">02</span><h3>Equipo de protección</h3><p>Casco certificado, guantes, chaqueta y botas.</p></li>
+        <li><span class="ed-modulos__n" aria-hidden="true">03</span><h3>Primeros auxilios</h3><p>Qué hacer (y qué no) ante una caída.</p></li>
+        <li><span class="ed-modulos__n" aria-hidden="true">04</span><h3>Mecánica básica</h3><p>Revisión pre-rodada: llantas, frenos, luces y cadena.</p></li>
+      </ol>
+      <a class="btn btn-primario" href="portal/"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Ver capacitaciones</a>
+    </section>
   </div>
-</section>
+</div>
 
-<!-- 13 · FAQ -->
+<!-- 9 · FAQ -->
 <section class="seccion faq" id="faq" aria-labelledby="faq-titulo">
   <div class="contenedor faq__in">
     <header class="sec-head">
@@ -521,12 +451,11 @@
   </div>
 </section>
 
-<!-- 14 · CTA FINAL -->
+<!-- 10 · CTA FINAL -->
 <section class="cta-final" aria-labelledby="cta-titulo">
-  <div class="cta-final__cuadros" aria-hidden="true"></div>
-  <div class="contenedor cta-final__in" data-reveal="zoom">
-    <img class="cta-final__logo" src="recursos/logo/club-hunk-logo-512.webp" alt="" width="120" height="120" loading="lazy">
-    <h2 id="cta-titulo">¿Listo para rodar con la familia?</h2>
+  <div class="ed-cuadros" aria-hidden="true"></div>
+  <div class="contenedor cta-final__in" data-reveal="up">
+    <h2 id="cta-titulo">¿Listo para rodar <span>con la familia?</span></h2>
     <p>El próximo jueves puede ser tu primera rodada con el Club Hunk Cartagena. Escríbenos, llena tu solicitud y nos vemos en la vía.</p>
     <div class="cta-final__btns">
       <a class="btn btn-blanco btn-lg" href="portal/registro.html">Quiero ser parte <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -537,7 +466,7 @@
 
 </main>
 
-<!-- 15 · FOOTER -->
+<!-- 11 · FOOTER -->
 <footer class="site-footer">
   <div class="franja-cuadros franja-cuadros--fina" aria-hidden="true"></div>
   <div class="contenedor footer__grid">
@@ -551,7 +480,7 @@
     </div>
     <nav class="footer__col" aria-label="El club">
       <h3>El club</h3>
-      <ul><li><a href="#club">Quiénes somos</a></li><li><a href="#rodadas">Rodadas</a></li><li><a href="#galeria">Galería</a></li><li><a href="#aliados">Aliados</a></li></ul>
+      <ul><li><a href="#club">Quiénes somos</a></li><li><a href="#rodadas">Rodadas</a></li><li><a href="#maquinas">Nuestras máquinas</a></li><li><a href="#feed">Comunidad</a></li><li><a href="#aliados">Aliados</a></li></ul>
     </nav>
     <nav class="footer__col" aria-label="Miembros">
       <h3>Miembros</h3>
@@ -568,6 +497,7 @@
   </div>
   <div class="contenedor footer__legal">
     <p class="footer__datos"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Tratamos tus datos personales conforme a la Ley 1581 de 2012 y sus decretos reglamentarios. Puedes conocer, actualizar, rectificar o suprimir tu información escribiéndonos por nuestras redes.</p>
+    <p class="footer__indep">Club independiente de propietarios Hunk. No afiliado a Hero MotoCorp ni a Hero Motos Colombia.</p>
     <div class="footer__bottom">
       <span>© 2026 Club Hunk Cartagena. Todos los derechos reservados.</span>
       <span>Desarrollado por <a href="https://github.com/carforck" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#b-gh"/></svg>Carlos Carranza</a> · miembro CHC</span>

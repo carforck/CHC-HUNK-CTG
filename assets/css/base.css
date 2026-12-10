@@ -1,5 +1,5 @@
 /* Club Hunk Cartagena · tokens y base compartidos (landing + portal) */
-@import url("https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap");
 
 :root{
   /* Marca */
@@ -14,15 +14,16 @@
   --text:var(--cromo); --muted:var(--lavanda); --accent:var(--morado-br); --cta:var(--rojo-br);
   --ok:#2FBF71; --warn:#F2B33D;
   /* Tipografía */
-  --display:"Russo One","Arial Black",Impact,sans-serif;
+  --display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; /* corporativo: Russo solo en logo (--display-marca) */
+  --display-marca:"Russo One","Arial Black",Impact,sans-serif;
   --texto:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   /* Forma y movimiento */
-  --r-sm:10px; --r:16px; --r-lg:24px; --r-pill:999px;
-  --sombra:0 10px 30px -10px rgba(41,23,78,.45);
-  --sombra-claro:0 12px 32px -14px rgba(41,23,78,.25);
+  --r-sm:6px; --r:10px; --r-lg:14px; --r-pill:8px;
+  --sombra:0 1px 2px rgba(16,12,19,.08),0 4px 12px -4px rgba(16,12,19,.18);
+  --sombra-claro:0 1px 2px rgba(26,18,32,.05),0 2px 8px -2px rgba(26,18,32,.08);
   --ease:cubic-bezier(.2,.8,.2,1);
   --cuadro:conic-gradient(var(--cromo) 25%,#050405 0 50%,var(--cromo) 0 75%,#050405 0);
-  --grad-marca:linear-gradient(135deg,var(--morado) 0%,var(--morado-br) 55%,var(--rojo-br) 100%);
+  --grad-marca:linear-gradient(0deg,var(--morado),var(--morado)); /* plano: look sobrio */
   --gutter:clamp(16px,4vw,40px); --max:1200px;
 }
 /* Sección clara: añade class="tema-claro" a cualquier <section> */
@@ -36,15 +37,17 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--texto);line-height:1.6;overflow-x:hidden}
 img,video,svg{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:1.1;margin:0 0 .5em;letter-spacing:.01em}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.15;margin:0 0 .5em;letter-spacing:-.015em}
 .contenedor{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.85em 1.5em;border-radius:var(--r-pill);
-  font:600 1rem/1 var(--texto);text-decoration:none;border:2px solid transparent;cursor:pointer;
-  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
-.btn:hover{transform:translateY(-2px)}
-.btn-cta{background:var(--cta);color:#fff;box-shadow:0 8px 24px -8px rgba(227,58,58,.6)}
-.btn-primario{background:var(--grad-marca);color:#fff;box-shadow:var(--sombra)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.8em 1.4em;border-radius:var(--r-sm);
+  font:600 .95rem/1 var(--texto);letter-spacing:.01em;text-decoration:none;border:2px solid transparent;cursor:pointer;
+  transition:background-color .2s,border-color .2s,color .2s,box-shadow .2s}
+.btn:hover{transform:none}
+.btn-cta{background:var(--rojo);color:#fff;box-shadow:none}
+.btn-cta:hover{background:#8a1d16}
+.btn-primario{background:var(--morado);color:#fff;box-shadow:none}
+.btn-primario:hover{background:var(--morado-prof)}
 .btn-borde{border-color:currentColor;background:transparent;color:var(--text)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:3px solid var(--morado-br);outline-offset:3px}
+:focus-visible{outline:2px solid var(--morado-br);outline-offset:2px;box-shadow:0 0 0 4px rgba(123,80,221,.25)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

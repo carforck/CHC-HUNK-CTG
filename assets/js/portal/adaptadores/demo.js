@@ -429,6 +429,12 @@ export const auth = {
     if (error) throw new ErrorPortal(error, 'validacion');
     // En demo no se envían correos. Por seguridad no revelamos si la cuenta existe.
   },
+
+  async cambiarPassword(password) {
+    await esperar();
+    const error = reglas.password(password);
+    if (error) throw new ErrorPortal(error, 'validacion');
+  },
 };
 
 export const miembros = {

@@ -338,13 +338,26 @@
     live.hidden = estado.origen === 'etiqueta' || estado.red === 'instagram';
     ctaPanel.hidden = estado.origen !== 'etiqueta';
     if (!datos) return;
-    const lista = ordenar(store.filter(coincide));
+    // TikTok propio: solo el embed oficial de perfil (TikTok lo actualiza solo con los
+    // últimos videos y sus miniaturas reales, sin API). No se pintan tarjetas estáticas.
+    const soloEmbed = estado.red !== 'instagram' && estado.origen !== 'etiqueta';
+    // Sin imágenes repetidas: ni entre tarjetas ni con fotos ya visibles en la página.
+    const ruta = (u) => { try { return new URL(u, location.href).pathname; } catch { return u || ''; } };
+    const usadas = new Set([...document.querySelectorAll('img')]
+      .filter((im) => !root.contains(im)).map((im) => ruta(im.getAttribute('src'))));
+    const lista = soloEmbed ? [] : ordenar(store.filter(coincide)).filter((p) => {
+      if (!p.imagen) return true;
+      const k = ruta(p.imagen);
+      if (usadas.has(k)) return false;
+      usadas.add(k);
+      return true;
+    });
     const frag = document.createDocumentFragment();
     lista.forEach((p, i) => frag.appendChild(tarjeta(p, i)));
     grid.textContent = '';
     grid.appendChild(frag);
     grid.scrollLeft = 0;
-    vacio.hidden = lista.length > 0;
+    vacio.hidden = soloEmbed || lista.length > 0;
     vacio.textContent = estado.origen === 'etiqueta'
       ? 'Aún no hay publicaciones de la comunidad aquí. ¡Sé el primero en etiquetarnos!'
       : 'Pronto verás aquí nuevas publicaciones.';

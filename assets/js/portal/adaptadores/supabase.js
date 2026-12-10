@@ -236,7 +236,10 @@ export const auth = {
         'confirmar_correo',
       );
     }
+    // Se guarda antes por si crear_mi_ficha falla (red, documento duplicado...): se reintenta al ingresar.
+    almacen.escribir(CLAVE_FICHA_PENDIENTE, { correo, payload });
     revisar(await sb.rpc('crear_mi_ficha', { p: payload }));
+    almacen.borrar(CLAVE_FICHA_PENDIENTE);
     const miembro = await obtenerMiembro(sb, 'usuario_id', data.user.id);
     return { usuario: { id: data.user.id, correo: data.user.email }, miembro };
   },
@@ -265,6 +268,15 @@ export const auth = {
     const error = reglas.requerido(c) || reglas.correo(c);
     if (error) throw new ErrorPortal(error, 'validacion');
     revisar(await sb.auth.resetPasswordForEmail(c, { redirectTo: new URL(RUTA_RESTABLECER, RAIZ_SITIO).href }));
+  },
+
+  /** Tras abrir el enlace de recuperación (sesión tipo "recovery"): fija la nueva contraseña. */
+  async cambiarPassword(password) {
+    const sb = await cliente();
+    const error = reglas.password(password);
+    if (error) throw new ErrorPortal(error, 'validacion');
+    if (!(await usuarioActual(sb))) throw new ErrorPortal('El enlace expiró o ya se usó. Pide uno nuevo desde "Olvidé mi contraseña".', 'sin_sesion');
+    revisar(await sb.auth.updateUser({ password: String(password) }));
   },
 };
 

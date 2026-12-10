@@ -112,7 +112,7 @@
 .feed-live__logo{width:88px;height:88px;border-radius:50%;box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--morado-br)}
 .feed-live__info{flex:1 1 260px}
 .feed-live__info p{margin:0}
-.feed-live__user{display:inline-flex;align-items:center;gap:.4em;font:1.35rem/1.2 var(--display);color:var(--text)}
+.feed-live__user{display:inline-flex;align-items:center;gap:.4em;font:700 1.35rem/1.2 var(--display);color:var(--text)}
 .feed-live__datos{color:var(--accent);font-weight:700;margin-top:4px!important}
 .feed-live__msg{color:var(--muted);font-size:.95rem;margin-top:6px!important}
 @media (min-width:640px){.feed-live__fallback{text-align:left;flex-wrap:nowrap}}
@@ -216,3 +216,10 @@
 @keyframes feed-shimmer{to{background-position:-200% 0}}
 @keyframes feed-pulso{50%{transform:scale(1.08);opacity:.75}}
 @keyframes feed-ping{70%{box-shadow:0 0 0 8px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+
+/* ================= Capa corporativa (sobria) ================= */
+.feed-card{ border-radius:var(--r); box-shadow:var(--sombra-claro); }
+.feed-card:hover{ transform:none; }
+.feed-badge{ border-radius:4px; }
+.feed-badge--instagram{ background:rgba(16,12,19,.82); }
+.feed-live__user{ font-weight:700; }
