@@ -91,7 +91,7 @@ function revisar({ data, error }) {
 
 // ---------- Filas de la base <-> Miembro del contrato ----------
 const SELECT_MIEMBRO =
-  '*, motos(*), contactos_emergencia(nombre, parentesco, celular, orden), emprendimientos(nombre, descripcion, whatsapp, aprobado), miembro_insignias(fecha, insignias(id, nombre))';
+  '*, motos(*), contactos_emergencia(nombre, parentesco, celular, orden), emprendimientos(nombre, descripcion, whatsapp, aprobado), miembro_insignias!miembro_insignias_miembro_id_fkey(fecha, insignias(id, nombre))';
 
 function filaAMiembro(f, salud) {
   const moto = uno(f.motos) || {};
