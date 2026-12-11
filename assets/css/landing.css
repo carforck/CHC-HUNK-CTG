@@ -1150,3 +1150,23 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
 @media (min-width:640px){ .rc-portal__lista{ grid-template-columns:1fr 1fr; } }
 @media (min-width:1024px){ .rc-portal__grid{ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:72px; } }
 @media (prefers-reduced-motion:reduce){ .rc-portal .carnet,.rc-portal .carnet:hover{ transition:none; } }
+
+/* ===== Fotos reales del club (2026-12-11) ===== */
+/* Quiénes somos: grupo con jerseys y bandera */
+.rc-foto--grupo img{ object-position:50% 52%; }
+/* ¿Por qué unirte?: fondo con la fila de cascos y la bandera del club */
+.rc-unete{
+  background:
+    linear-gradient(90deg, rgba(12,9,18,.96) 0%, rgba(12,9,18,.86) 42%, rgba(12,9,18,.5) 72%, rgba(12,9,18,.62) 100%),
+    linear-gradient(0deg, rgba(12,9,18,.9) 0%, rgba(12,9,18,0) 35%),
+    url("../../recursos/fotos/cascos-bandera.webp") 70% 52% / cover no-repeat,
+    var(--rc-negro);
+}
+@media (max-width: 760px){
+  .rc-unete{
+    background:
+      linear-gradient(180deg, rgba(12,9,18,.72) 0%, rgba(12,9,18,.9) 40%, rgba(12,9,18,.96) 100%),
+      url("../../recursos/fotos/cascos-bandera.webp") 50% 45% / cover no-repeat,
+      var(--rc-negro);
+  }
+}
