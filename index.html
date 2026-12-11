@@ -224,8 +224,8 @@ setTimeout(cerrar,6000);})();
   <div class="contenedor ed-maq__head">
     <header class="sec-head">
       <p class="rc-placa rc-in">Nuestras máquinas</p>
-      <h2 id="maquinas-titulo" class="rc-tit">De la 115R a la <span class="grad-txt">160R 4V</span></h2>
-      <p class="lead rc-in">En el club rodamos modelos Hunk desde la 115R hasta la 160R 4V. Estos son sus datos principales.</p>
+      <h2 id="maquinas-titulo" class="rc-tit">De la 125R a la <span class="grad-txt">160R 4V</span></h2>
+      <p class="lead rc-in">En el club rodamos modelos Hunk desde la 125R hasta la 160R 4V. Estos son sus datos principales.</p>
     </header>
     <div class="ed-maq__ctrl">
       <span class="ed-maq__pista-hint" aria-hidden="true">Arrastra para explorar</span>
@@ -233,21 +233,16 @@ setTimeout(cerrar,6000);})();
       <button class="ed-maq__btn" type="button" aria-label="Modelo siguiente" aria-controls="maquinas-vista" data-carrusel-next><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
   </div>
-  <!-- Fotos reales: cuando lleguen las fotos de las motos de los miembros, va una <figure> con <img loading="lazy">
-       al inicio de cada <article class="maq"> (recursos/fotos/motos/<modelo>.webp). No usar fotos, logos ni videos de Hero. -->
+  <!-- Renders oficiales de Hero (aval del club confirmado 2026-12-11): recursos/motos/<modelo>/ (WebP con alfa, lienzo 960x600).
+       Sin JS se ve el <img> de cada tarjeta; landing.js (initMaquinas) añade colores, giro 360 y entrada.
+       No usar logos de Hero como marca del club ni el video comercial. Se mantiene el aviso de club independiente. -->
   <div class="ed-maq__vista" id="maquinas-vista" role="region" aria-roledescription="carrusel" aria-label="Modelos Hunk del club. Usa las flechas del teclado para desplazarte" tabindex="0" data-carrusel-vista>
     <ul class="ed-maq__pista">
-        <li class="maq maq--sin">
-          <article aria-labelledby="maq-115r">
-            <span class="maq__fantasma" aria-hidden="true">115</span>
-            <p class="maq__sin">Modelo anterior</p>
-            <h3 id="maq-115r">Hunk 115R</h3>
-            <p class="maq__nota">Ficha por confirmar con el club</p>
-            <div class="ed-cuadros ed-cuadros--fina" aria-hidden="true"></div>
-          </article>
-        </li>
         <li class="maq">
           <article aria-labelledby="maq-125r">
+            <figure class="maq__foto" data-maq="125r">
+              <div class="maq__escena"><img class="maq__render" src="recursos/motos/125r/roja.webp" width="960" height="600" loading="lazy" decoding="async" alt="Hunk 125R en color rojo con plateado, vista de tres cuartos delantera"></div>
+            </figure>
             <p class="maq__cc"><b>124,7</b><span>cc</span></p>
             <h3 id="maq-125r">Hunk 125R</h3>
             <dl class="maq__datos"><div><dt>Potencia</dt><dd>10,72 hp @8250 rpm</dd></div><div><dt>Torque</dt><dd>10,4 Nm @6500 rpm</dd></div><div><dt>Frenos</dt><dd>ABS monocanal, disco 276&nbsp;mm</dd></div><div><dt>Peso</dt><dd>133 kg</dd></div></dl>
@@ -256,6 +251,9 @@ setTimeout(cerrar,6000);})();
         </li>
         <li class="maq">
           <article aria-labelledby="maq-150xt">
+            <figure class="maq__foto" data-maq="150xt">
+              <div class="maq__escena"><img class="maq__render" src="recursos/motos/150xt/roja.webp" width="960" height="600" loading="lazy" decoding="async" alt="Hunk 150 XT en color rojo, vista de perfil"></div>
+            </figure>
             <p class="maq__cc"><b>149,2</b><span>cc</span></p>
             <h3 id="maq-150xt">Hunk 150 XT</h3>
             <dl class="maq__datos"><div><dt>Potencia</dt><dd>14,2 hp @8500 rpm</dd></div><div><dt>Torque</dt><dd>12,6 Nm @6500 rpm</dd></div><div><dt>Frenos</dt><dd>Disco 276&nbsp;mm</dd></div><div><dt>Peso</dt><dd>146 kg</dd></div></dl>
@@ -264,6 +262,9 @@ setTimeout(cerrar,6000);})();
         </li>
         <li class="maq">
           <article aria-labelledby="maq-160r">
+            <figure class="maq__foto" data-maq="160r">
+              <div class="maq__escena"><img class="maq__render" src="recursos/motos/160r/roja.webp" width="960" height="600" loading="lazy" decoding="async" alt="Hunk 160R en color rojo, vista de perfil"></div>
+            </figure>
             <p class="maq__cc"><b>163</b><span>cc</span></p>
             <h3 id="maq-160r">Hunk 160R</h3>
             <dl class="maq__datos"><div><dt>Potencia</dt><dd>15 hp @8500 rpm</dd></div><div><dt>Torque</dt><dd>14 Nm @6500 rpm</dd></div><div><dt>Frenos</dt><dd>ABS monocanal, disco 276&nbsp;mm</dd></div><div><dt>Peso</dt><dd>139,5 kg</dd></div></dl>
@@ -272,6 +273,9 @@ setTimeout(cerrar,6000);})();
         </li>
         <li class="maq">
           <article aria-labelledby="maq-160r4v">
+            <figure class="maq__foto" data-maq="160r-4v">
+              <div class="maq__escena"><img class="maq__render" src="recursos/motos/160r-4v/negro-rojo.webp" width="960" height="600" loading="lazy" decoding="async" alt="Hunk 160R 4V en negro con rojo, vista de tres cuartos delantera"></div>
+            </figure>
             <p class="maq__cc"><b>163,24</b><span>cc</span></p>
             <h3 id="maq-160r4v">Hunk 160R 4V</h3>
             <dl class="maq__datos"><div><dt>Potencia</dt><dd>16,6 hp @8500 rpm</dd></div><div><dt>Torque</dt><dd>14,6 Nm @6500 rpm</dd></div><div><dt>Frenos</dt><dd>ABS monocanal, disco 276&nbsp;mm</dd></div><div><dt>Peso</dt><dd>146 kg</dd></div></dl>
@@ -281,7 +285,7 @@ setTimeout(cerrar,6000);})();
     </ul>
   </div>
   <div class="contenedor">
-    <p class="ed-maq__fuente">Datos: <a href="https://heromotos.com.co/" target="_blank" rel="noopener">heromotos.com.co</a>. Club independiente: no somos Hero ni hablamos en su nombre.</p>
+    <p class="ed-maq__fuente">Datos: <a href="https://heromotos.com.co/" target="_blank" rel="noopener">heromotos.com.co</a>. Club independiente: no somos Hero ni hablamos en su nombre.<span class="ed-maq__credito">Imágenes: Hero MotoCorp / Hero Motos Colombia.</span></p>
   </div>
 </section>
 

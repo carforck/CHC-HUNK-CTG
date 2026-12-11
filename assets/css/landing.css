@@ -719,16 +719,9 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
 .maq__datos div{ display:grid; grid-template-columns:84px 1fr; gap:10px; padding:9px 0; border-top:1px solid var(--borde); font-size:.9rem; }
 .maq__datos dt{ color:var(--lavanda); font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; padding-top:.15em; }
 .maq__datos dd{ margin:0; color:var(--cromo); font-variant-numeric:tabular-nums; }
-.maq__nota{ margin:0 0 20px; padding-top:12px; border-top:1px solid var(--borde); color:var(--lavanda); font-size:.92rem; }
 .maq__ficha{ margin-top:auto; align-self:flex-start; font-weight:600; font-size:.9rem; color:var(--cromo); text-decoration:none;
   border-bottom:1px solid var(--acero); padding-bottom:2px; }
 .maq__ficha:hover{ color:#fff; border-color:var(--rojo-br); }
-/* 115R: sin ficha verificada → tratamiento tipográfico, sin cifras inventadas */
-.maq--sin article{ background:repeating-linear-gradient(135deg,rgba(178,162,187,.05) 0 2px,transparent 2px 14px),var(--sup); }
-.maq__sin{ margin:0 0 14px; font:400 clamp(2.5rem,2rem + 2vw,3.3rem)/.92 var(--display-marca); text-transform:uppercase;
-  letter-spacing:-.01em; color:var(--cromo); text-wrap:balance; }
-.maq--sin .maq__nota{ margin-bottom:22px; color:var(--cromo); }
-.maq--sin .ed-cuadros{ margin-top:auto; --ed-q:10px; opacity:.35; border-radius:2px; }
 .ed-maq__fuente{ margin:14px 0 0; font-size:.8rem; color:var(--lavanda); }
 .ed-maq__fuente a{ color:var(--cromo); }
 @media (min-width:1280px){ .ed-maq__vista{ padding-inline:calc((100vw - var(--max)) / 2 + var(--gutter)); scroll-padding-inline:calc((100vw - var(--max)) / 2 + var(--gutter)); } }
@@ -791,8 +784,6 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
   /* Alternar sentido entre franjas para dar ritmo */
   .ed-unete > .ed-cuadros,.ed-cifras > .ed-cuadros,.cta-final > .ed-cuadros,.franja-cuadros--fina{ animation-direction:reverse; }
   .ed-cuadros--fina{ animation-duration:2.4s; }
-  /* La 115R es una tarjeta estática: su detalle va más lento */
-  .maq--sin .ed-cuadros{ animation-duration:4s; }
 }
 
 /* ===== Video real del club en "Así se vive el CHC" ===== */
@@ -994,15 +985,6 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
 .rc-maq .maq__datos dd{ color:#f4f1f7; font-weight:600; }
 .rc-maq .maq__ficha{ font:700 .8rem/1 var(--texto); letter-spacing:.12em; text-transform:uppercase; color:#fff; border-bottom:2px solid var(--rc-rojo); padding-bottom:4px; }
 .rc-maq .maq__ficha:hover{ color:#ff6b6b; }
-/* 115R: sin ficha verificada. Número fantasma del propio modelo, sello "por confirmar"; ninguna cifra inventada */
-.rc-maq .maq--sin article{ background:repeating-linear-gradient(-45deg,rgba(244,241,247,.035) 0 10px,transparent 10px 20px),#0a080b; }
-.rc-maq .maq--sin article::before{ background:repeating-linear-gradient(90deg,#8d8297 0 22px,transparent 22px 34px); }
-.maq__fantasma{ display:block; margin:-4px 0 6px; font:400 clamp(4.6rem,3.6rem + 4vw,6.4rem)/.8 var(--display-marca); font-style:italic; letter-spacing:-.03em;
-  color:transparent; -webkit-text-stroke:2px rgba(244,241,247,.4); }
-.rc-maq .maq__sin{ margin:0 0 10px; font-size:clamp(1.6rem,1.3rem + 1vw,2rem); font-style:italic; color:#f4f1f7; }
-.rc-maq .maq--sin h3{ background:#3a3142; }
-.rc-maq .maq--sin .maq__nota{ align-self:flex-start; margin:0 0 22px; padding:.5em .75em; border:2px dashed var(--rc-rojo); border-top:2px dashed var(--rc-rojo);
-  font:700 .74rem/1.3 var(--texto); letter-spacing:.12em; text-transform:uppercase; color:#ff8a8a; transform:rotate(-3deg); }
 .rc-maq .ed-maq__fuente{ color:#b9aec2; }
 
 /* ---------- R4 · Rodadas: días como tablero, pista de asfalto para los tipos y cronograma ---------- */
@@ -1239,3 +1221,83 @@ body > .scroll-progress{ background:var(--rojo-br); box-shadow:none; }
 .rc-statement__firma{ margin:clamp(28px,4vw,44px) 0 0; font:700 .78rem/1 var(--texto); letter-spacing:.2em; text-transform:uppercase; color:#b9aec2; }
 .rc-statement > .ed-cuadros{ --ed-q:12px; opacity:.9; }
 @media (max-width:599.98px){ .rc-statement{ min-height:72svh; } .rc-statement__txt{ max-width:none; } }
+
+/* ================= R3b · Máquinas con renders oficiales (2026-12-11) =================
+   Escena por tarjeta: render WebP con alfa sobre fondo racing (negro, brillo rojo, piso con sombra y cuadros).
+   Sin JS: solo el <img> estático. landing.js (initMaquinas) añade colores, giro 360 y la entrada con estela.
+   El morado de las placas de esta sección pasa al rojo (un solo acento, como el resto de la landing). */
+.rc-maq{ box-shadow:inset 0 6px 0 var(--rc-rojo),inset 0 9px 0 #f4f1f7,inset 0 12px 0 var(--rc-rojo-osc); }
+.rc-maq .maq article::before{ z-index:3; background:linear-gradient(90deg,var(--rc-rojo) 0 62%,transparent 62% 64%,#f4f1f7 64%); }
+.rc-maq .maq:nth-child(even) article::before{ background:linear-gradient(90deg,#f4f1f7 0 22%,transparent 22% 24%,var(--rc-rojo-osc) 24%); }
+.rc-maq .maq article::after{ display:none; } /* la esquina de cuadros chocaba con los colores; el piso ya lleva cuadros */
+.rc-maq .maq:nth-child(even) h3{ background:var(--rc-rojo); }
+.maq{ width:clamp(280px,84vw,380px); }
+
+/* Escena */
+.maq__foto{ position:relative; margin:-30px -22px 14px; aspect-ratio:960/700; overflow:hidden; isolation:isolate;
+  background:
+    radial-gradient(60% 55% at 50% 58%,rgba(227,58,58,.30),transparent 70%),
+    repeating-linear-gradient(-62deg,rgba(244,241,247,.035) 0 2px,transparent 2px 26px),
+    linear-gradient(180deg,#1b1418 0%,#0c0a0d 62%,#050405 100%); }
+/* Piso: línea de pista + franja fina de cuadros + sombra suave bajo la moto */
+.maq__foto::before{ content:""; position:absolute; left:0; right:0; bottom:0; height:9%; z-index:0;
+  background:linear-gradient(180deg,rgba(244,241,247,.10),transparent 2px),linear-gradient(180deg,#0a080b,#050405); }
+.maq__foto::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:6px; z-index:0; background:var(--cuadro); background-size:6px 6px; opacity:.35; }
+.maq__escena{ position:absolute; inset:0 0 6%; z-index:1; }
+.maq__escena::before{ content:""; position:absolute; left:14%; right:14%; bottom:9%; height:12%; z-index:0; border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,transparent); filter:blur(2px); }
+.maq__render,.maq__giro img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:50% 100%; display:block;
+  filter:drop-shadow(0 10px 10px rgba(0,0,0,.55)); -webkit-user-drag:none; user-select:none; }
+.maq__render{ z-index:1; transition:opacity .45s ease; }
+/* Colores apilados (JS): solo el activo es visible */
+.maq__escena .maq__render.is-capa{ opacity:0; }
+.maq__escena .maq__render.is-on{ opacity:1; z-index:2; }
+/* Secuencia 360: oculta hasta que se gira */
+.maq__giro{ position:absolute; inset:0; z-index:3; opacity:0; transition:opacity .3s ease; pointer-events:none; }
+.maq__giro img{ opacity:0; filter:drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
+.maq__escena.is-giro .maq__giro{ opacity:1; }
+.maq__escena.is-giro .maq__render{ opacity:0; transition-duration:.3s; }
+/* Interacción: la escena gira con el mouse/arrastre; táctil vertical sigue haciendo scroll */
+html.js .maq__foto[data-giro] .maq__escena{ cursor:ew-resize; touch-action:pan-y; }
+html.js .maq__foto[data-giro] .maq__escena:focus-visible{ outline:2px solid var(--rc-rojo); outline-offset:-4px; box-shadow:none; }
+
+/* Insignia 360 y ayuda */
+.maq__360{ position:absolute; left:12px; top:16px; z-index:4; display:inline-flex; align-items:center; gap:.45em; padding:.38em .6em .34em;
+  font:700 .66rem/1 var(--texto); letter-spacing:.16em; text-transform:uppercase; color:#fff; background:rgba(5,4,5,.72);
+  border-left:3px solid var(--rc-rojo); transform:skewX(-9deg); pointer-events:none; }
+.maq__360 svg{ width:14px; height:14px; transform:skewX(9deg); fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.maq__hint{ position:absolute; left:50%; bottom:11px; z-index:4; translate:-50% 0; white-space:nowrap; pointer-events:none;
+  font:600 .64rem/1 var(--texto); letter-spacing:.14em; text-transform:uppercase; color:#d9d2df; opacity:.0; transition:opacity .3s ease; }
+.maq__foto:hover .maq__hint,.maq__escena:focus-visible ~ .maq__hint,.maq__foto.is-tactil .maq__hint{ opacity:.85; }
+.maq__foto.is-girado .maq__hint{ opacity:0; }
+
+/* Selector de colores */
+.maq__colores{ position:absolute; right:12px; top:14px; z-index:4; display:flex; gap:7px; padding:5px 7px; border-radius:999px; background:rgba(5,4,5,.6); }
+.maq__color{ position:relative; width:22px; height:22px; padding:0; border-radius:50%; cursor:pointer;
+  border:2px solid rgba(244,241,247,.35); background:linear-gradient(135deg,var(--c1) 0 50%,var(--c2,var(--c1)) 50%); transition:transform .2s ease,border-color .2s ease; }
+.maq__color::after{ content:""; position:absolute; inset:-6px; border-radius:50%; } /* área táctil ~34px */
+.maq__color:hover{ transform:scale(1.1); border-color:#f4f1f7; }
+.maq__color[aria-pressed="true"]{ border-color:#fff; box-shadow:0 0 0 2px var(--rc-rojo); }
+.maq__color:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+.maq__color-nombre{ position:absolute; right:14px; top:52px; z-index:4; font:600 .64rem/1 var(--texto); letter-spacing:.14em; text-transform:uppercase; color:#cfc6d6; pointer-events:none; }
+
+
+.ed-maq__credito{ display:block; margin-top:4px; font-size:.74rem; opacity:.8; }
+
+/* Entrada: la moto llega deslizándose de lado con desenfoque y estela (JS pone .maq-fx en la sección y .is-in por tarjeta).
+   Sin JS, sin IO o con reduced-motion no hay .maq-fx: la moto está quieta y visible. */
+@keyframes maq-llega{ 0%{ opacity:0; transform:translateX(-62%) skewX(-12deg); filter:blur(7px); }
+  55%{ opacity:1; filter:blur(2px); } 80%{ transform:translateX(2.5%) skewX(2deg); filter:blur(0); } 100%{ opacity:1; transform:none; filter:none; } }
+@keyframes maq-estela{ 0%{ opacity:0; transform:translateX(-40%) scaleX(.4); } 30%{ opacity:.9; } 100%{ opacity:0; transform:translateX(30%) scaleX(1.2); } }
+@media (prefers-reduced-motion:no-preference){
+  .maq-fx .maq__foto[data-giro]:not(.is-in) .maq__escena{ opacity:0; }
+  .maq-fx .maq__foto.is-in .maq__escena{ animation:maq-llega 1s cubic-bezier(.2,.85,.25,1) both; }
+  .maq-fx .maq__foto.is-in > .maq__estela{ animation:maq-estela .9s ease-out .05s both; }
+}
+.maq__estela{ position:absolute; left:0; right:0; top:34%; height:34%; z-index:2; opacity:0; pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent,rgba(227,58,58,.85) 60%,transparent) 0 18%/100% 3px no-repeat,
+    linear-gradient(90deg,transparent,rgba(244,241,247,.55) 70%,transparent) 0 46%/100% 2px no-repeat,
+    linear-gradient(90deg,transparent,rgba(227,58,58,.6) 50%,transparent) 0 72%/100% 4px no-repeat,
+    linear-gradient(90deg,transparent,rgba(244,241,247,.35) 65%,transparent) 0 92%/100% 2px no-repeat; }
+@media (prefers-reduced-motion:reduce){ .maq__render,.maq__giro{ transition-duration:.01s; } }

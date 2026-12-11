@@ -377,6 +377,297 @@
     });
   }
 
+  /* ---------- 9b. Máquinas (2026-12-11): renders oficiales, colores, giro 360 y entrada ----------
+     Sin JS: cada tarjeta muestra su <img> estático. Aquí se añaden:
+     - Colores (bolitas, aria-pressed) con fundido cruzado entre renders del mismo encuadre.
+     - Giro 360: secuencia cargada en perezoso (IO) cuando la tarjeta está cerca, primero el frame inicial.
+       Escritorio: mover el mouse o arrastrar sobre la moto. Táctil: arrastre horizontal sobre la moto
+       y un giro lento automático la primera vez que la tarjeta entra en pantalla. Teclado: flechas con foco en la moto.
+       Entre frames hay fundido cruzado (posición continua), así 8 frames no se ven a saltos.
+       Arco (loop:false) = ida y vuelta (150 XT media vuelta; 4V frames 1-14, sin la vista trasera con la placa).
+     - Entrada: la moto llega deslizándose con desenfoque y estela.
+     Reduced-motion: sin giro por hover, sin giro automático y sin entrada; colores y arrastre manual siguen. */
+  const MOTOS = {
+    '125r': { nombre: 'Hunk 125R', frames: 8, loop: true, inicio: 1, giro: 'roja',
+      colores: [['roja', 'Roja', '#d62a2a', '#c9c9cc'], ['negra', 'Negra', '#151316'], ['azul', 'Azul', '#1f63d8', '#c9c9cc']] },
+    '150xt': { nombre: 'Hunk 150 XT', frames: 5, loop: false, inicio: 0, giro: 'negra',
+      colores: [['roja', 'Roja', '#d62a2a'], ['negra', 'Negra', '#151316'], ['azul', 'Azul', '#1d8ae0']] },
+    '160r': { nombre: 'Hunk 160R', frames: 8, loop: true, inicio: 0, giro: 'gris con rojo',
+      colores: [['roja', 'Roja', '#d62a2a'], ['negra', 'Negra', '#151316'], ['azul', 'Azul', '#1f6fe0'], ['blanca', 'Blanca', '#eeeef0']] },
+    '160r-4v': { nombre: 'Hunk 160R 4V', frames: 14, loop: false, inicio: 1, giro: 'negra',
+      colores: [['negro-rojo', 'Negro y rojo', '#151316', '#d62a2a'], ['pro-negro-rojo', 'Pro negro y rojo', '#2a2a2e', '#b8231f'],
+        ['pro-negro-lima', 'Pro negro y lima', '#151316', '#c8e23a'], ['pro-verde-neon', 'Pro verde neón', '#c8f03c', '#1c2330']] }
+  };
+  const ICO_360 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 4 0 0 0 15.5 2.8"/><path d="M21 12a9 4 0 0 0-15.5-2.8"/><path d="M16 15.5l2.6-.7-.6-2.7"/><path d="M8 8.5l-2.6.7.6 2.7"/></svg>';
+
+  function initMaquinas() {
+    const seccion = $('#maquinas');
+    if (!seccion) return;
+    const figs = $$('.maq__foto[data-maq]', seccion);
+    if (!figs.length) return;
+    const tactil = !mqFino.matches;
+    if (hasIO && !reduce()) seccion.classList.add('maq-fx');
+
+    figs.forEach((fig) => {
+      const cfg = MOTOS[fig.dataset.maq];
+      const escena = $('.maq__escena', fig);
+      const base = $('.maq__render', escena);
+      if (!cfg || !escena || !base) return;
+      const dir = base.getAttribute('src').replace(/[^/]+$/, '');
+      const N = cfg.frames;
+      const maxP = cfg.loop ? N : N - 1;
+
+      /* --- Estela de entrada --- */
+      const estela = document.createElement('span');
+      estela.className = 'maq__estela';
+      estela.setAttribute('aria-hidden', 'true');
+      fig.appendChild(estela);
+
+      /* --- Colores --- */
+      const capas = {};                       // id -> <img>
+      const idBase = base.getAttribute('src').replace(/^.*\/|\.webp$/g, '');
+      capas[idBase] = base;
+      base.classList.add('is-capa', 'is-on');
+      const altBase = base.alt;
+      const altDe = (nombre) => `${cfg.nombre}, versión ${nombre.toLowerCase()}` + altBase.replace(/^.*?(, vista.*)$/, '$1');
+      let actual = idBase;
+      const grupo = document.createElement('div');
+      grupo.className = 'maq__colores';
+      grupo.setAttribute('role', 'group');
+      grupo.setAttribute('aria-label', `Colores de la ${cfg.nombre}`);
+      const rotulo = document.createElement('span');
+      rotulo.className = 'maq__color-nombre';
+      rotulo.setAttribute('aria-live', 'polite');
+      const colorPorId = Object.fromEntries(cfg.colores.map((c) => [c[0], c]));
+      rotulo.textContent = colorPorId[idBase] ? colorPorId[idBase][1] : '';
+      cfg.colores.forEach(([id, nombre, c1, c2]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'maq__color';
+        b.style.setProperty('--c1', c1);
+        if (c2) b.style.setProperty('--c2', c2);
+        b.setAttribute('aria-label', `Color ${nombre}`);
+        b.setAttribute('aria-pressed', String(id === idBase));
+        b.dataset.color = id;
+        grupo.appendChild(b);
+      });
+      const capa = (id) => {
+        if (capas[id]) return capas[id];
+        const im = document.createElement('img');
+        im.className = 'maq__render is-capa';
+        im.width = 960; im.height = 600;
+        im.decoding = 'async';
+        im.alt = '';
+        im.draggable = false;
+        im.src = `${dir}${id}.webp`;
+        escena.insertBefore(im, giroCapa);
+        capas[id] = im;
+        return im;
+      };
+      const elegir = (id) => {
+        if (id === actual) return;
+        const nuevo = capa(id), viejo = capas[actual];
+        actual = id;
+        $$('.maq__color', grupo).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === id)));
+        rotulo.textContent = colorPorId[id][1];
+        const mostrar = () => {
+          if (actual !== id) return;
+          Object.values(capas).forEach((im) => { im.classList.toggle('is-on', im === nuevo); im.alt = ''; });
+          nuevo.alt = altDe(colorPorId[id][1]);
+          viejo.removeAttribute('aria-hidden');
+        };
+        salirGiro(true);
+        if (nuevo.complete && nuevo.naturalWidth) mostrar();
+        else nuevo.addEventListener('load', mostrar, { once: true });
+      };
+      grupo.addEventListener('click', (e) => {
+        const b = e.target.closest('.maq__color');
+        if (b) elegir(b.dataset.color);
+      });
+      // Precarga los otros colores al acercarse al selector (son ~70-100 KB cada uno)
+      grupo.addEventListener('pointerenter', () => cfg.colores.forEach(([id]) => capa(id)), { once: true });
+      fig.appendChild(grupo);
+      fig.appendChild(rotulo);
+
+      /* --- Giro 360 --- */
+      const giroCapa = document.createElement('div');
+      giroCapa.className = 'maq__giro';
+      giroCapa.setAttribute('aria-hidden', 'true');
+      escena.appendChild(giroCapa);
+      const frames = [];
+      let cargado = false;
+      const cargar = () => {
+        if (cargado) return;
+        cargado = true;
+        const orden = [cfg.inicio, ...Array.from({ length: N }, (_, i) => i).filter((i) => i !== cfg.inicio)];
+        for (let i = 0; i < N; i++) {
+          const im = document.createElement('img');
+          im.alt = ''; im.width = 960; im.height = 600; im.decoding = 'async'; im.draggable = false;
+          frames[i] = im;
+          giroCapa.appendChild(im);
+        }
+        orden.forEach((i) => { frames[i].src = `${dir}360-${String(i + 1).padStart(2, '0')}.webp`; });
+      };
+
+      fig.dataset.giro = '';
+      const insignia = document.createElement('span');
+      insignia.className = 'maq__360';
+      insignia.setAttribute('aria-hidden', 'true');
+      insignia.innerHTML = `${ICO_360}360°`;
+      fig.appendChild(insignia);
+      const hint = document.createElement('span');
+      hint.className = 'maq__hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.textContent = tactil ? 'Desliza sobre la moto para girarla' : 'Mueve el mouse o arrastra para girar';
+      fig.appendChild(hint);
+      if (tactil) fig.classList.add('is-tactil');
+      escena.tabIndex = 0;
+      escena.setAttribute('role', 'group');
+      escena.setAttribute('aria-roledescription', 'vista 360');
+      escena.setAttribute('aria-label', `${cfg.nombre}: vista 360 (versión ${cfg.giro}). Usa las flechas izquierda y derecha para girarla`);
+
+      let p = cfg.inicio, girando = false, anim = 0, tSalir = 0;
+      const pintar = () => {
+        let q = cfg.loop ? ((p % N) + N) % N : Math.max(0, Math.min(N - 1, p));
+        const a = Math.floor(q), f = q - a;
+        const b = cfg.loop ? (a + 1) % N : Math.min(a + 1, N - 1);
+        // Fundido cruzado sin "agujero": ambos opacos en la mitad
+        const oa = Math.min(1, 2 * (1 - f)), ob = Math.min(1, 2 * f);
+        frames.forEach((im, i) => {
+          const o = i === a ? oa : (i === b && b !== a ? ob : 0);
+          im.style.opacity = o ? o.toFixed(3) : '0';
+          im.style.zIndex = i === b ? 2 : 1;
+        });
+      };
+      const entrarGiro = () => {
+        clearTimeout(tSalir);
+        cargar();
+        if (girando) return;
+        girando = true;
+        pintar();
+        escena.classList.add('is-giro');
+      };
+      // Vuelve al frame inicial y luego al render de color
+      function salirGiro(inmediato) {
+        clearTimeout(tSalir);
+        cancelAnimationFrame(anim);
+        if (!girando) return;
+        if (inmediato || reduce()) { girando = false; p = cfg.inicio; escena.classList.remove('is-giro'); return; }
+        let destino = cfg.inicio;
+        if (cfg.loop) destino = p + ((((cfg.inicio - p) % N) + N + N / 2) % N) - N / 2; // camino más corto
+        animar(p, destino, Math.min(700, 120 + Math.abs(destino - p) * 90), () => {
+          girando = false; p = cfg.inicio; escena.classList.remove('is-giro');
+        });
+      }
+      const animar = (desde, hasta, ms, fin) => {
+        cancelAnimationFrame(anim);
+        const t0 = performance.now();
+        const paso = (t) => {
+          const k = Math.min(1, (t - t0) / ms);
+          const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          p = desde + (hasta - desde) * e;
+          pintar();
+          if (k < 1) anim = requestAnimationFrame(paso);
+          else if (fin) fin();
+        };
+        anim = requestAnimationFrame(paso);
+      };
+      const mover = (dx) => {
+        const w = escena.clientWidth || 300;
+        p += (dx / w) * maxP * (cfg.loop ? 1 : 1.15);
+        if (!cfg.loop) p = Math.max(0, Math.min(N - 1, p));
+        fig.classList.add('is-girado');
+        pintar();
+      };
+
+      // Mouse: hover (sin reduced-motion) y arrastre; táctil: arrastre horizontal (touch-action:pan-y)
+      let ultX = null, arrastre = false, auto = false;
+      escena.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse' || reduce()) return;
+        ultX = e.clientX; entrarGiro();
+      });
+      escena.addEventListener('pointermove', (e) => {
+        if (ultX === null) return;
+        if (e.pointerType === 'mouse' && reduce() && !arrastre) return;
+        const dx = e.clientX - ultX;
+        ultX = e.clientX;
+        if (dx) { cancelAnimationFrame(anim); auto = false; mover(dx); }
+      });
+      escena.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse' || arrastre) return;
+        ultX = null; salirGiro();
+      });
+      escena.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.stopPropagation();               // el carrusel no arrastra desde la moto
+        arrastre = true; ultX = e.clientX; auto = false;
+        cancelAnimationFrame(anim);
+        entrarGiro();
+        try { escena.setPointerCapture(e.pointerId); } catch (_) { /* sin captura */ }
+      });
+      const soltar = (e) => {
+        if (!arrastre) return;
+        arrastre = false;
+        try { escena.releasePointerCapture(e.pointerId); } catch (_) { /* nada */ }
+        if (e.pointerType === 'mouse' && !reduce() && escena.matches(':hover')) return;
+        ultX = null;
+        tSalir = setTimeout(() => salirGiro(), e.pointerType === 'mouse' ? 0 : 1400);
+      };
+      escena.addEventListener('pointerup', soltar);
+      escena.addEventListener('pointercancel', soltar);
+      escena.addEventListener('dragstart', (e) => e.preventDefault());
+      escena.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault(); e.stopPropagation();
+        entrarGiro();
+        const paso = cfg.loop ? 1 : 1;
+        const hasta = cfg.loop ? Math.round(p) + (e.key === 'ArrowRight' ? paso : -paso)
+          : Math.max(0, Math.min(N - 1, Math.round(p) + (e.key === 'ArrowRight' ? paso : -paso)));
+        if (reduce()) { p = hasta; pintar(); } else animar(p, hasta, 260);
+        fig.classList.add('is-girado');
+      });
+      escena.addEventListener('blur', () => salirGiro());
+
+      // Giro automático una vez (táctil, sin reduced-motion) al entrar en pantalla
+      const giroAuto = () => {
+        if (reduce() || girando) return;
+        entrarGiro();
+        auto = true;
+        const ini = cfg.inicio;
+        const tramos = cfg.loop ? [[ini, ini + N, 3400]] : [[ini, N - 1, 260 * (N - 1 - ini)], [N - 1, 0, 260 * (N - 1)], [0, ini, 260 * Math.max(1, ini)]];
+        const sig = (k) => {
+          if (!auto) return;
+          if (k >= tramos.length) { auto = false; p = ini; salirGiro(true); return; }
+          const [a, b, ms] = tramos[k];
+          animar(a, b, Math.max(ms, 500), () => sig(k + 1));
+        };
+        const primero = frames[ini];
+        if (primero && primero.complete) sig(0);
+        else if (primero) primero.addEventListener('load', () => sig(0), { once: true });
+      };
+
+      if (hasIO) {
+        // Carga perezosa: cuando la tarjeta está cerca (también en horizontal dentro del carrusel)
+        const ioCerca = new IntersectionObserver((ents, obs) => {
+          ents.forEach((en) => { if (en.isIntersecting) { cargar(); obs.disconnect(); } });
+        }, { rootMargin: '300px 600px 300px 600px' });
+        ioCerca.observe(fig);
+        // Entrada (y giro automático en táctil)
+        const ioEntra = new IntersectionObserver((ents, obs) => {
+          ents.forEach((en) => {
+            if (!en.isIntersecting) return;
+            fig.classList.add('is-in');
+            obs.disconnect();
+            if (tactil && !reduce()) setTimeout(giroAuto, 900);
+          });
+        }, { threshold: 0.55 });
+        ioEntra.observe(fig);
+      } else {
+        fig.classList.add('is-in');
+      }
+    });
+  }
+
   /* ---------- 10. Ideas Shaft (2026-12-11): cortina roja en los H2 de sección ----------
      Sin JS, sin IO o con reduced-motion no se hace nada: el título se ve tal cual.
      El texto se envuelve en .cortina__caja > .cortina__txt (el id y aria del h2 no cambian). */
@@ -482,6 +773,7 @@
     initParallax();
     initPointerFx();
     initCarrusel();
+    initMaquinas();
     initCortina();
     initScrollSuave();
     initCtaMagnetico();
