@@ -1301,3 +1301,11 @@ html.js .maq__foto[data-giro] .maq__escena:focus-visible{ outline:2px solid var(
     linear-gradient(90deg,transparent,rgba(227,58,58,.6) 50%,transparent) 0 72%/100% 4px no-repeat,
     linear-gradient(90deg,transparent,rgba(244,241,247,.35) 65%,transparent) 0 92%/100% 2px no-repeat; }
 @media (prefers-reduced-motion:reduce){ .maq__render,.maq__giro{ transition-duration:.01s; } }
+
+/* ===== Statement con video de Cartagena de fondo (2026-12-11) ===== */
+.rc-statement{ overflow:hidden; isolation:isolate; }
+.rc-statement__video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.rc-statement::before{ content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg, rgba(6,5,9,.9) 0%, rgba(6,5,9,.72) 55%, rgba(6,5,9,.5) 100%),
+             linear-gradient(0deg, rgba(6,5,9,.85) 0%, rgba(6,5,9,0) 40%); }
+@media (max-width:599.98px){ .rc-statement::before{ background:rgba(6,5,9,.72); } }

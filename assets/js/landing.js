@@ -51,7 +51,7 @@
      dentro del único listener rAF de initScrollUI. Con reduced-motion no se hace nada. */
   // Video del hero: en reduced-motion se queda en el póster; se pausa fuera de pantalla.
   (() => {
-    document.querySelectorAll('.ed-hero__video, .ed-real__video').forEach((v) => {
+    document.querySelectorAll('.ed-hero__video, .ed-real__video, .rc-statement__video').forEach((v) => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(([e]) => {
