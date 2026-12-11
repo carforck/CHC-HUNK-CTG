@@ -17,6 +17,7 @@ export const OPCIONES = {
     { valor: 'PA', etiqueta: 'Pasaporte' },
     { valor: 'PPT', etiqueta: 'Permiso por protección temporal' },
   ],
+  modelosHunk: ['Hunk 115R', 'Hunk 125R', 'Hunk 150', 'Hunk 150 XT', 'Hunk 160R', 'Hunk 160R 4V', 'Otra referencia Hero'],
   tiposSangre: ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'],
   eps: [
     'Nueva EPS', 'Sura', 'Sanitas', 'Salud Total', 'Coosalud', 'Mutual Ser',

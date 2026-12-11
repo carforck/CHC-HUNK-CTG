@@ -4,7 +4,7 @@ import { reglas, validarPaso, OPCIONES } from './validacion.js';
 import { esc, icono, fmtFecha } from './ui-comun.js';
 
 const ANIO = new Date().getFullYear();
-export const MODELOS_HUNK = ['Hunk 150', 'Hunk 160R', 'Hunk 160R 4V', 'Hunk 190R', 'Hunk Sports'];
+export const MODELOS_HUNK = ['Hunk 115R', 'Hunk 125R', 'Hunk 150', 'Hunk 150 XT', 'Hunk 160R', 'Hunk 160R 4V', 'Otra referencia Hero'];
 
 /*
  Campo: { n: nombre con ruta (personal.nombres), l: etiqueta, t: tipo, r: reglas[], op: clave de OPCIONES,
@@ -32,7 +32,7 @@ export const PASOS = [
     intro: 'Los datos de la moto y sus documentos nos permiten avisarte antes de que se venzan.',
     campos: [
       { n: 'moto.marca', l: 'Marca', t: 'text', r: ['requerido'], ph: 'Hero', ancho: 'medio' },
-      { n: 'moto.modelo', l: 'Modelo / referencia', t: 'text', r: ['requerido'], lista: MODELOS_HUNK, ph: 'Hunk 160R 4V', ancho: 'medio' },
+      { n: 'moto.modelo', l: 'Modelo / referencia', t: 'select', op: 'modelosHunk', r: ['requerido'], ancho: 'medio' },
       { n: 'moto.anio', l: 'Año (modelo)', t: 'number', r: ['requerido'], min: 1980, max: ANIO + 1, inputmode: 'numeric', ancho: 'tercio' },
       { n: 'moto.placa', l: 'Placa', t: 'text', r: ['requerido', 'placaCO'], mayus: true, ph: 'ABC12D', ancho: 'tercio' },
       { n: 'moto.color', l: 'Color', t: 'text', r: ['requerido'], ph: 'Negro mate', ancho: 'tercio' },
