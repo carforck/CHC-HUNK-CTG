@@ -1309,3 +1309,53 @@ html.js .maq__foto[data-giro] .maq__escena:focus-visible{ outline:2px solid var(
   background:linear-gradient(90deg, rgba(6,5,9,.9) 0%, rgba(6,5,9,.72) 55%, rgba(6,5,9,.5) 100%),
              linear-gradient(0deg, rgba(6,5,9,.85) 0%, rgba(6,5,9,0) 40%); }
 @media (max-width:599.98px){ .rc-statement::before{ background:rgba(6,5,9,.72); } }
+
+/* ===== Escena del piloto (estilo scroll fijado, 2026-12-11) ===== */
+.rc-piloto{ position:relative; background:#0e0d10; color:#f4f1f7; }
+.rc-piloto__fijo{ position:relative; min-height:100vh; min-height:100svh; overflow:hidden; display:grid; align-items:center; }
+.rc-piloto__escena{ position:absolute; inset:0; 
+  -webkit-mask-image:radial-gradient(ellipse 75% 85% at 50% 50%, #000 55%, transparent 100%);
+          mask-image:radial-gradient(ellipse 75% 85% at 50% 50%, #000 55%, transparent 100%); }
+.rc-piloto__img{ position:absolute; inset:0; opacity:0; transition:opacity .55s ease, transform .9s cubic-bezier(.2,.7,.2,1); transform:scale(1.04); }
+.rc-piloto__img.is-on{ opacity:1; transform:scale(1); }
+.rc-piloto__img img{ width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+.rc-piloto__pasos{ list-style:none; margin:0; padding:0; position:relative; z-index:2; }
+.rc-piloto__paso h3{ margin:.2em 0 .35em; font:400 clamp(2rem,1rem + 3.4vw,4rem)/.95 var(--display-marca); font-style:italic; text-transform:uppercase;
+  text-shadow:.04em .04em 0 var(--rc-rojo, #e23a3a); }
+.rc-piloto__paso p{ margin:0 0 1.2em; max-width:34ch; color:#cfc8d6; font-size:clamp(1rem,.9rem + .3vw,1.2rem); line-height:1.5; }
+.rc-piloto__n{ display:inline-block; padding:.15em .5em; background:var(--rc-rojo, #e23a3a); color:#fff; font:700 .8rem/1 var(--texto); letter-spacing:.18em; transform:skewX(-12deg); }
+.rc-piloto__barra{ position:absolute; z-index:2; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.08); }
+.rc-piloto__barra span{ display:block; height:100%; width:calc(var(--p,0) * 100%); background:var(--rc-rojo, #e23a3a); }
+.rc-piloto__nota{ position:absolute; z-index:2; right:16px; bottom:14px; margin:0; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.38); }
+
+/* Con JS: sección alta + escena fijada; un paso visible a la vez */
+.rc-piloto.js-on{ height:420vh; }
+.rc-piloto.js-on .rc-piloto__fijo{ position:sticky; top:0; height:100vh; height:100svh; }
+.rc-piloto.js-on .rc-piloto__paso{ position:absolute; top:50%; left:0; right:0; opacity:0; transform:translateY(calc(-50% + 40px)); pointer-events:none;
+  transition:opacity .45s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.rc-piloto.js-on .rc-piloto__paso.is-on{ opacity:1; transform:translateY(-50%); pointer-events:auto; }
+.rc-piloto.js-on .rc-piloto__paso.is-fuera{ transform:translateY(calc(-50% - 40px)); }
+/* Sin JS: lista normal sobre la primera imagen */
+.rc-piloto:not(.js-on) .rc-piloto__pasos{ padding:clamp(48px,8vw,96px) var(--gutter, 20px); display:grid; gap:28px; background:linear-gradient(90deg,#0e0d10 40%,rgba(14,13,16,.6)); }
+
+@media (min-width:701px){
+  .rc-piloto__escena{ right:auto; width:100%; transform:translateX(-20%); }
+  .rc-piloto__pasos{ margin-left:58%; margin-right:clamp(20px,5vw,72px); height:60vh; }
+}
+@media (max-width:700px){
+  .rc-piloto.js-on{ height:380vh; }
+  .rc-piloto__escena{ bottom:auto; height:62%; }
+  .rc-piloto__img img{ object-position:50% 30%; }
+  .rc-piloto__pasos{ align-self:end; margin:0 20px; height:38vh; }
+  .rc-piloto.js-on .rc-piloto__paso{ top:0; transform:translateY(30px); }
+  .rc-piloto.js-on .rc-piloto__paso.is-on{ transform:none; }
+  .rc-piloto.js-on .rc-piloto__paso.is-fuera{ transform:translateY(-30px); }
+}
+@media (prefers-reduced-motion:reduce){
+  .rc-piloto__img, .rc-piloto.js-on .rc-piloto__paso{ transition:none; transform:none !important; }
+  .rc-piloto.js-on .rc-piloto__paso{ transform:translateY(-50%) !important; }
+}
+@media (max-width:700px){
+  .rc-piloto__escena{ -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%); mask-image:linear-gradient(180deg,#000 70%,transparent 100%); }
+  .rc-piloto__nota{ left:20px; right:20px; bottom:12px; font-size:.6rem; }
+}

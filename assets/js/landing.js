@@ -773,6 +773,7 @@
     initParallax();
     initPointerFx();
     initCarrusel();
+    initPiloto();
     initMaquinas();
     initCortina();
     initScrollSuave();
@@ -787,3 +788,32 @@
     window.addEventListener('load', init, { once: true });
   }
 })();
+
+/* Escena del piloto: sección alta con la escena fijada; el progreso del scroll elige la pose y el texto. */
+function initPiloto() {
+  const sec = document.getElementById('piloto');
+  if (!sec) return;
+  const imgs = [...sec.querySelectorAll('.rc-piloto__img')];
+  const pasos = [...sec.querySelectorAll('.rc-piloto__paso')];
+  const n = pasos.length;
+  sec.classList.add('js-on');
+  let actual = -1, pendiente = false;
+  const pintar = () => {
+    pendiente = false;
+    const r = sec.getBoundingClientRect();
+    const recorrido = Math.max(1, r.height - innerHeight);
+    const p = Math.min(1, Math.max(0, -r.top / recorrido));
+    sec.style.setProperty('--p', p.toFixed(4));
+    const i = Math.min(n - 1, Math.floor(p * n));
+    if (i === actual) return;
+    actual = i;
+    imgs.forEach((el, k) => el.classList.toggle('is-on', k === i));
+    pasos.forEach((el, k) => { el.classList.toggle('is-on', k === i); el.classList.toggle('is-fuera', k < i); el.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+  };
+  const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
+  // Precarga las demás poses cuando la sección está cerca
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { imgs.forEach(pi => { const im = pi.querySelector('img'); im.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '600px' }).observe(sec);
+  pintar();
+}
