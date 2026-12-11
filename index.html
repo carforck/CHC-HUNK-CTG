@@ -99,8 +99,17 @@
   <div class="ed-hero__escena">
     <div class="ed-hero__fondo" aria-hidden="true"></div>
     <figure class="ed-hero__foto">
-      <img src="recursos/fotos/rodada-nocturna.webp" alt="Rodada nocturna del club por las calles de Cartagena con las luces encendidas" width="527" height="703" fetchpriority="high">
-      <figcaption>Rodada nocturna · Cartagena</figcaption>
+      <!-- Clips reales del TikTok @clubhunkcartagena (sin audio). Escritorio: tríptico 1440x854; móvil: vertical 480x854. -->
+      <video class="ed-hero__video" autoplay muted loop playsinline preload="metadata"
+             poster="recursos/video/hero-rodadas-poster.webp"
+             aria-label="Video de las motos del club: rodadas por carretera, filas de motos de noche y salidas por trocha">
+        <source src="recursos/video/hero-rodadas-movil.mp4" type="video/mp4" media="(max-width: 599.98px)">
+        <source src="recursos/video/hero-rodadas-movil.webm" type="video/webm" media="(max-width: 599.98px)">
+        <source src="recursos/video/hero-rodadas.mp4" type="video/mp4">
+        <source src="recursos/video/hero-rodadas.webm" type="video/webm">
+        <img src="recursos/fotos/rodada-nocturna.webp" alt="Rodada nocturna del club por las calles de Cartagena" width="527" height="703">
+      </video>
+      <figcaption>Nuestras rodadas · Cartagena</figcaption>
     </figure>
     <div class="ed-hero__velo" aria-hidden="true"></div>
     <div class="contenedor ed-hero__capa">

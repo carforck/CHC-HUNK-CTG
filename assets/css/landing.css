@@ -586,8 +586,10 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
 .ed-hero__capa a{ pointer-events:auto; }
 .ed-hero__meta{ display:flex; align-items:center; gap:.6em; margin:0 0 14px; font:600 .78rem/1 var(--texto);
   letter-spacing:.18em; text-transform:uppercase; color:var(--lavanda); }
-.ed-hero__titulo{ margin:0; font:400 min(clamp(3.3rem,.6rem + 13vw,12rem),20vh)/.86 var(--display-marca); text-transform:uppercase;
-  letter-spacing:-.01em; color:var(--cromo); filter:drop-shadow(0 4px 18px rgba(3,2,3,.55)); }
+.ed-hero__titulo{ margin:0; font:400 min(clamp(3.3rem,16.6vw,12rem),20vh)/.86 var(--display-marca); text-transform:uppercase;
+  letter-spacing:-.01em; color:var(--cromo); }
+/* Sombra solo cuando la foto ya está detrás del título (evita un recuadro visible sobre el negro) */
+.ed-hero__titulo{ filter:drop-shadow(0 4px 18px rgb(3 2 3 / calc(var(--p) * .6))); }
 .ed-hero__titulo span{ display:block; }
 .ed-hero__texto{ margin-top:auto; max-width:520px; }
 .ed-hero__lema{ margin:0 0 12px; font:400 clamp(1.3rem,1rem + 1.2vw,1.9rem)/1.1 var(--display-marca); text-transform:uppercase; }
@@ -599,7 +601,7 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
 .ed-hero__fondo{ position:absolute; inset:-40px; z-index:0; background:url("../../recursos/fotos/rodada-nocturna.webp") center/cover no-repeat;
   filter:blur(28px) brightness(.5) saturate(1.15); opacity:var(--p); }
 .ed-hero__foto{ position:absolute; z-index:1; margin:0; overflow:hidden; background:var(--sup2); }
-.ed-hero__foto img{ width:100%; height:100%; object-fit:cover; object-position:center 45%; }
+.ed-hero__foto img,.ed-hero__video{ display:block; width:100%; height:100%; object-fit:cover; object-position:center 45%; }
 .ed-hero__foto figcaption{ position:absolute; left:12px; bottom:10px; font:600 .72rem/1 var(--texto); letter-spacing:.16em;
   text-transform:uppercase; color:#fff; background:rgba(3,2,3,.7); padding:.5em .7em; border-radius:4px; opacity:calc(1 - var(--p) * 1.4); }
 .ed-hero__velo{ position:absolute; inset:0; z-index:2; pointer-events:none; opacity:var(--p);
@@ -635,7 +637,7 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
 @keyframes ed-hero-p{ from{ --p:0; } to{ --p:1; } }
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
-    .ed-hero{ height:200vh; height:200svh; view-timeline:--ed-hero block;
+    .ed-hero{ height:200vh; height:200svh; view-timeline:--ed-hero block; view-timeline-inset:0;
       animation:ed-hero-p linear both; animation-timeline:--ed-hero; animation-range:contain 0% contain 80%; }
     .ed-hero__escena{ position:sticky; top:0; height:100vh; height:100svh; }
   }
@@ -775,3 +777,19 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
 .cta-final .btn-blanco:hover{ background:#8a1d16; }
 .footer__indep{ margin:0; font-size:.84rem; color:var(--lavanda); }
 .ed-unete .eyebrow{ color:var(--rojo-br); }
+
+/* ===== Franjas de cuadros animadas (bandera racing en movimiento) =====
+   El patrón se repite cada --q px: desplazar un múltiplo exacto da un bucle sin saltos. */
+.ed-cuadros{ --q:var(--ed-q,14px); }
+.franja-cuadros{ --q:14px; }
+.franja-cuadros--fina{ --q:8px; }
+.carnet__cuadros{ --q:8px; }
+@keyframes cuadros-corren{ from{ background-position:0 0; } to{ background-position:calc(var(--q) * -8) 0; } }
+@media (prefers-reduced-motion:no-preference){
+  .ed-cuadros,.franja-cuadros,.carnet__cuadros{ animation:cuadros-corren 1.6s linear infinite; will-change:background-position; }
+  /* Alternar sentido entre franjas para dar ritmo */
+  .ed-unete > .ed-cuadros,.ed-cifras > .ed-cuadros,.cta-final > .ed-cuadros,.franja-cuadros--fina{ animation-direction:reverse; }
+  .ed-cuadros--fina{ animation-duration:2.4s; }
+  /* La 115R es una tarjeta estática: su detalle va más lento */
+  .maq--sin .ed-cuadros{ animation-duration:4s; }
+}

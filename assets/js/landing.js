@@ -49,6 +49,15 @@
   /* ---------- 1b. Hero: respaldo JS del momento de scroll ----------
      Con soporte de animation-timeline lo hace CSS. Sin él, se calcula --p aquí,
      dentro del único listener rAF de initScrollUI. Con reduced-motion no se hace nada. */
+  // Video del hero: en reduced-motion se queda en el póster; se pausa fuera de pantalla.
+  (() => {
+    const v = document.querySelector('.ed-hero__video');
+    if (!v) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(v);
+    }
+  })();
   let heroUpdate = null;
   function initHero() {
     const hero = $('.ed-hero');
