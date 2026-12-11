@@ -99,3 +99,7 @@ Las páginas solo hablan con `assets/js/portal/api.js`, que delega en un **adapt
 - `adaptadores/supabase.js`: Supabase.
 
 Para usar otra base basta con escribir `adaptadores/otra.js` que exporte `auth`, `miembros`, `rodadas`, `estadisticas` y `reiniciarDemo` con **las mismas funciones, parámetros y formas de datos** (están documentadas al inicio de `api.js` y en `demo.js`), lanzando `ErrorPortal` (de `config.js`) con mensajes en español. Después se carga en `cargarAdaptador()` de `api.js`. Con MySQL o una API propia, los permisos de este esquema (RLS) deben replicarse en el servidor: nunca deben quedar solo en el navegador.
+
+## 6. Permisos de tabla (obligatorio en proyectos nuevos)
+
+Corre `grants.sql` después de `schema.sql`. Los proyectos nuevos de Supabase no dan GRANT automático a `anon`/`authenticated`; sin esto el portal muestra "No tienes permiso para ver esta información" aunque la cuenta exista. Las políticas RLS siguen decidiendo qué filas ve cada quien.
