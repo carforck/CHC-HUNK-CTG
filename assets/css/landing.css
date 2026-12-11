@@ -844,3 +844,309 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
   .ed-hero__titulo span:first-child{ animation:chc-arranque .95s cubic-bezier(.2,.9,.25,1) both, chc-estela 2.4s ease-in-out 1.2s infinite; }
   .ed-hero__titulo .cromo{ animation:chc-arranque .95s cubic-bezier(.2,.9,.25,1) .18s both, chc-destello 4s ease-in-out 1.4s infinite; }
 }
+
+/* ===== Secciones racing (club, únete, máquinas, rodadas, cifras, portal) =====
+   Títulos Russo inclinados como números de rally, estelas de livery, cromo, bandera de cuadros y línea de pista.
+   Animaciones solo con CSS (scroll-driven) y sin reduced-motion: sin soporte, sin JS o con reduced-motion todo se ve estático. */
+:root{ --rc-negro:#050405; --rc-rojo:#e33a3a; --rc-rojo-osc:#b8231f; --rc-morado:#5634a7; --rc-morado-cl:#9d7cf0;
+  --rc-papel:#f4f1f6; --rc-tinta:#050405; --rc-gris:#4b4256;
+  --rc-pista:repeating-linear-gradient(90deg,currentColor 0 22px,transparent 22px 38px); }
+
+/* Título de rally: Russo, mayúsculas, inclinado y con estela (rojo + morado) */
+/* Inclinación por letra (oblicua sintética) y no por bloque: así los títulos de varias líneas no quedan en escalera */
+.seccion .rc-tit,.rc-tit{ font:400 clamp(2.25rem,1.1rem + 4vw,4.3rem)/.94 var(--display-marca); font-style:italic; text-transform:uppercase; letter-spacing:-.005em;
+  margin:0 0 .45em; text-wrap:balance; color:var(--rc-tinta);
+  text-shadow:-.035em 0 0 rgba(227,58,58,.55),-.07em 0 0 rgba(86,52,167,.4); }
+.seccion .rc-tit .grad-txt,.seccion .rc-tit .cromo{ color:var(--rojo); background:none; -webkit-background-clip:initial; background-clip:initial;
+  text-shadow:-.035em 0 0 rgba(86,52,167,.45); }
+/* En fondo negro: blanco con estela y el acento en cromo */
+.rc-oscuro .rc-tit{ color:#f4f1f7; text-shadow:-.04em 0 0 rgba(227,58,58,.85),-.08em 0 0 rgba(86,52,167,.7); }
+.rc-oscuro .rc-tit .grad-txt,.rc-oscuro .rc-tit .cromo,.seccion.rc-oscuro .rc-tit .grad-txt{
+  background:linear-gradient(180deg,#fff 0%,#EBE7EE 35%,#8d8297 52%,#f4f1f7 62%,#B2A2BB 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; filter:drop-shadow(-.04em 0 0 rgba(227,58,58,.6));
+  padding-right:.12em; margin-right:-.06em; }
+
+/* Placa: etiqueta tipo dorsal (reemplaza al eyebrow en estas secciones) */
+.rc-placa{ display:inline-block; margin:0 0 18px; padding:.5em .85em .45em; font:700 .74rem/1 var(--texto); letter-spacing:.16em; text-transform:uppercase;
+  color:#fff; background:var(--rc-negro); border-left:6px solid var(--rc-rojo); transform:skewX(-9deg); }
+.rc-oscuro .rc-placa{ color:var(--rc-negro); background:#f4f1f7; }
+
+/* Fotos reales recortadas en diagonal */
+.rc-foto{ margin:0; overflow:hidden; background:#1a1520; }
+.rc-foto img{ display:block; width:100%; height:100%; object-fit:cover; }
+
+/* Línea discontinua de carretera */
+.rc-linea{ height:3px; color:var(--rc-tinta); background:var(--rc-pista); opacity:.85; }
+
+/* Entrada: deslizar con skew (como el hero). Solo con scroll-driven animations y sin reduced-motion. */
+@keyframes rc-entra{ from{ opacity:0; translate:-56px 0; transform:skewX(-14deg); } to{ opacity:1; translate:0 0; transform:none; } }
+@keyframes rc-entra-tit{ from{ opacity:0; translate:-9vw 0; transform:skewX(-22deg); } to{ opacity:1; translate:0 0; transform:none; } }
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .rc-in{ animation:rc-entra linear both; animation-timeline:view(); animation-range:entry 5% entry 85%; }
+    .rc-tit{ animation:rc-entra-tit linear both; animation-timeline:view(); animation-range:entry 10% entry 90%; }
+  }
+}
+
+/* ---------- R1 · Club: manifiesto, fotos en diagonal y valores numerados ---------- */
+.rc-club{ background:var(--rc-papel); padding-bottom:0; }
+.rc-club__grid{ display:grid; gap:36px; align-items:start; grid-template-areas:"texto" "fotos" "valores"; }
+.rc-club__texto{ grid-area:texto; }
+.rc-club__texto .lead{ margin:6px 0 0; color:var(--rc-gris); max-width:56ch; }
+.rc-club__fotos{ grid-area:fotos; position:relative; width:100%; max-width:470px; margin-inline:auto; aspect-ratio:470/520; }
+.rc-foto--grupo{ position:absolute; left:0; top:0; width:76%; height:86%; clip-path:polygon(12% 0,100% 0,88% 100%,0 100%); }
+.rc-foto--grupo img{ object-position:40% 60%; }
+.rc-foto--casco{ position:absolute; right:0; bottom:0; width:48%; height:44%; padding:7px; background:var(--rc-rojo);
+  clip-path:polygon(18% 0,100% 0,82% 100%,0 100%); }
+.rc-foto--casco img{ object-position:50% 0; clip-path:polygon(16.5% 0,100% 0,83.5% 100%,0 100%); }
+.rc-club__sello{ position:absolute; left:4%; bottom:2%; display:grid; padding:.55em .9em .5em; font:400 1.6rem/1 var(--display-marca); color:#fff;
+  background:var(--rc-negro); transform:skewX(-9deg); box-shadow:0 -6px 0 -2px var(--rc-rojo) inset; }
+.rc-club__sello small{ font:700 .62rem/1.4 var(--texto); letter-spacing:.24em; text-transform:uppercase; color:#d9d2df; }
+.rc-valores{ grid-area:valores; list-style:none; margin:0; padding:0; display:grid; gap:0 36px; counter-reset:none; }
+.rc-valores li{ position:relative; display:grid; grid-template-columns:auto 1fr; gap:2px 16px; padding:22px 0 20px; }
+.rc-valores li::before{ content:""; position:absolute; left:0; right:0; top:0; height:3px; color:var(--rc-tinta); background:var(--rc-pista); opacity:.8; }
+.rc-valores__n{ grid-row:span 2; font:400 clamp(2.6rem,2rem + 2vw,3.6rem)/.85 var(--display-marca); color:transparent;
+  -webkit-text-stroke:1.5px var(--rc-tinta); transform:skewX(-9deg); min-width:1.35em; }
+.rc-valores li:nth-child(2) .rc-valores__n,.rc-valores li:nth-child(4) .rc-valores__n{ -webkit-text-stroke-color:var(--rojo); }
+.rc-valores h3{ margin:0; font:400 1.15rem/1.1 var(--display-marca); font-style:italic; text-transform:uppercase; letter-spacing:.01em; color:var(--rc-tinta); }
+.rc-valores p{ margin:4px 0 0; font-size:.94rem; color:var(--rc-gris); }
+@media (min-width:640px){ .rc-valores{ grid-template-columns:1fr 1fr; } .rc-valores li:nth-child(even){ top:28px; } }
+@media (min-width:1024px){
+  .rc-club__grid{ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); grid-template-areas:"texto fotos" "valores fotos"; gap:40px 64px; }
+  .rc-club__fotos{ margin:8px 0 0 auto; }
+  .rc-valores{ padding-bottom:28px; }
+}
+
+/* ---------- R2 · Únete: banda negra a todo el ancho + parrilla de salida ---------- */
+.rc-unete{ position:relative; margin:clamp(56px,8vw,96px) calc(50% - 50vw) 0; background:var(--rc-negro); color:#f4f1f7; overflow:hidden; }
+.rc-unete > .ed-cuadros{ --ed-q:12px; opacity:.9; }
+.rc-unete__in{ max-width:var(--max); margin-inline:auto; padding:clamp(48px,7vw,96px) var(--gutter) clamp(48px,6vw,80px); }
+.rc-unete__grid{ display:grid; gap:32px; }
+.rc-unete .rc-tit{ font-size:clamp(2.4rem,1.2rem + 5vw,5.6rem); margin-bottom:.35em; }
+.rc-unete__lead{ margin:0; max-width:46ch; font-size:clamp(1rem,.95rem + .3vw,1.15rem); color:#cfc6d6; }
+.rc-benef{ list-style:none; margin:0; padding:0; }
+.rc-benef li{ position:relative; padding:18px 0 18px 30px; }
+.rc-benef li + li{ border-top:1px solid #2a2233; }
+.rc-benef li::before{ content:""; position:absolute; left:0; top:23px; width:14px; height:14px; background:var(--cuadro); background-size:7px 7px; transform:skewX(-9deg); }
+.rc-benef h4{ margin:0 0 .3em; font:400 1.15rem/1.15 var(--display-marca); font-style:italic; text-transform:uppercase; color:#fff; }
+.rc-benef p{ margin:0; font-size:.95rem; color:#b9aec2; }
+
+/* Parrilla: cajones pintados en el asfalto, escalonados (impares adelante, pares atrás) */
+.rc-parrilla{ position:relative; margin-top:clamp(48px,7vw,88px); padding:clamp(24px,4vw,40px) clamp(16px,3vw,36px) clamp(32px,4vw,48px);
+  background:#111013; border-radius:4px; overflow:hidden; }
+/* Línea central discontinua de la pista */
+.rc-parrilla::before{ content:""; position:absolute; top:0; bottom:0; left:50%; width:4px; margin-left:-2px; color:#f4f1f7; opacity:.22;
+  background:repeating-linear-gradient(180deg,currentColor 0 26px,transparent 26px 46px); }
+.rc-parrilla__tit{ position:relative; z-index:1; margin-bottom:28px; }
+.rc-ruta{ position:relative; z-index:1; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:22px 18px; }
+.rc-ruta li{ position:relative; padding:14px 12px 4px; border-top:3px solid #f4f1f7; }
+/* Brazos del cajón (las marcas en "U" invertida de la grilla) */
+.rc-ruta li::before,.rc-ruta li::after{ content:""; position:absolute; top:-3px; width:3px; height:34px; background:#f4f1f7; }
+.rc-ruta li::before{ left:0; } .rc-ruta li::after{ right:0; }
+.rc-ruta li:nth-child(even){ margin-top:56px; }
+.rc-ruta__n{ display:block; margin:0 0 10px; font:400 clamp(3.4rem,2.4rem + 4vw,6.2rem)/.8 var(--display-marca); font-style:italic; letter-spacing:-.02em;
+  color:transparent; -webkit-text-stroke:2px #f4f1f7; text-shadow:none; }
+.rc-ruta b{ display:block; margin-bottom:6px; font:400 1.02rem/1.15 var(--display-marca); text-transform:uppercase; color:#fff; }
+.rc-ruta p{ margin:0; font-size:.9rem; line-height:1.5; color:#b9aec2; }
+/* Meta: cajón 04 con la bandera de cuadros */
+/* Meta: el cajón 04 se pinta con la bandera de cuadros y el número en rojo */
+.rc-ruta li.rc-ruta__meta{ border-top:0; padding-top:17px; background:var(--cuadro) 0 0/10px 10px repeat-x; }
+.rc-ruta__meta::before,.rc-ruta__meta::after{ top:0; background:var(--rc-rojo); }
+.rc-ruta__meta .rc-ruta__n{ color:var(--rc-rojo); -webkit-text-stroke:0; text-shadow:-.05em 0 0 rgba(86,52,167,.85); }
+.rc-unete__cta{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin-top:clamp(36px,5vw,56px); }
+.rc-unete__cta span{ font-size:.88rem; color:#b9aec2; }
+@media (min-width:900px){
+  .rc-unete__grid{ grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:64px; align-items:end; }
+  .rc-ruta{ grid-template-columns:repeat(4,1fr); gap:24px; }
+  .rc-ruta li{ padding:18px 18px 6px; }
+  .rc-ruta li:nth-child(even){ margin-top:72px; }
+  .rc-parrilla::before{ top:auto; bottom:18px; left:0; right:0; width:auto; height:4px; margin:0;
+    background:repeating-linear-gradient(90deg,currentColor 0 26px,transparent 26px 46px); }
+}
+
+/* ---------- R3 · Nuestras máquinas: fichas de pits en el carrusel ---------- */
+.rc-maq{ background:#141116; color:#f4f1f7; box-shadow:inset 0 6px 0 var(--rc-rojo),inset 0 12px 0 var(--rc-morado); }
+.rc-maq .sec-head .lead{ color:#cfc6d6; }
+.rc-maq .rc-tit{ margin-bottom:.3em; }
+.rc-maq .ed-maq__pista-hint{ color:#b9aec2; }
+.rc-maq .ed-maq__btn{ border-radius:2px; transform:skewX(-9deg); border-color:#8d8297; background:#0a080b; }
+.rc-maq .ed-maq__btn:hover:not(:disabled){ background:var(--rc-rojo-osc); border-color:var(--rc-rojo); }
+.rc-maq .ed-maq__btn .ico{ transform:skewX(9deg); }
+.rc-maq .ed-maq__btn--prev .ico{ transform:skewX(9deg) scaleX(-1); }
+.rc-maq .maq article{ padding:30px 22px 20px; border-radius:3px; background:#0a080b; border:1px solid #2e2635; }
+/* Franja de livery arriba y esquina de cuadros */
+.rc-maq .maq article::before{ left:0; right:0; top:0; bottom:auto; width:auto; height:6px;
+  background:linear-gradient(90deg,var(--rc-rojo) 0 62%,transparent 62% 64%,var(--rc-morado) 64%); }
+.rc-maq .maq:nth-child(even) article::before{ background:linear-gradient(90deg,var(--rc-morado) 0 62%,transparent 62% 64%,var(--rc-rojo) 64%); }
+.rc-maq .maq article::after{ content:""; position:absolute; top:6px; right:0; width:54px; height:54px; background:var(--cuadro); background-size:9px 9px;
+  clip-path:polygon(0 0,100% 0,100% 100%); opacity:.85; }
+.rc-maq .maq__cc{ margin:0 0 12px; }
+.rc-maq .maq__cc b{ font-style:italic; font-size:clamp(3.4rem,2.6rem + 3vw,4.8rem);
+  background:linear-gradient(180deg,#fff 0%,#EBE7EE 38%,#8d8297 54%,#f4f1f7 66%,#B2A2BB 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(-.04em 0 0 rgba(227,58,58,.7)); padding-right:.06em; }
+.rc-maq .maq__cc span{ color:#b9aec2; }
+/* Nombre del modelo en placa */
+.rc-maq .maq h3{ align-self:flex-start; margin:0 0 18px; padding:.42em .75em .38em; font:400 1.05rem/1 var(--display-marca); font-style:italic; letter-spacing:.02em;
+  color:#fff; background:var(--rc-rojo-osc); transform:skewX(-9deg); }
+.rc-maq .maq:nth-child(even) h3{ color:#fff; background:var(--rc-morado); }
+.rc-maq .maq__datos div{ grid-template-columns:88px 1fr; border-top:1px dashed #3a3142; }
+.rc-maq .maq__datos dt{ color:#b9aec2; }
+.rc-maq .maq__datos dd{ color:#f4f1f7; font-weight:600; }
+.rc-maq .maq__ficha{ font:700 .8rem/1 var(--texto); letter-spacing:.12em; text-transform:uppercase; color:#fff; border-bottom:2px solid var(--rc-rojo); padding-bottom:4px; }
+.rc-maq .maq__ficha:hover{ color:#ff6b6b; }
+/* 115R: sin ficha verificada. Número fantasma del propio modelo, sello "por confirmar"; ninguna cifra inventada */
+.rc-maq .maq--sin article{ background:repeating-linear-gradient(-45deg,rgba(244,241,247,.035) 0 10px,transparent 10px 20px),#0a080b; }
+.rc-maq .maq--sin article::before{ background:repeating-linear-gradient(90deg,#8d8297 0 22px,transparent 22px 34px); }
+.maq__fantasma{ display:block; margin:-4px 0 6px; font:400 clamp(4.6rem,3.6rem + 4vw,6.4rem)/.8 var(--display-marca); font-style:italic; letter-spacing:-.03em;
+  color:transparent; -webkit-text-stroke:2px rgba(244,241,247,.4); }
+.rc-maq .maq__sin{ margin:0 0 10px; font-size:clamp(1.6rem,1.3rem + 1vw,2rem); font-style:italic; color:#f4f1f7; }
+.rc-maq .maq--sin h3{ background:#3a3142; }
+.rc-maq .maq--sin .maq__nota{ align-self:flex-start; margin:0 0 22px; padding:.5em .75em; border:2px dashed var(--rc-rojo); border-top:2px dashed var(--rc-rojo);
+  font:700 .74rem/1.3 var(--texto); letter-spacing:.12em; text-transform:uppercase; color:#ff8a8a; transform:rotate(-3deg); }
+.rc-maq .ed-maq__fuente{ color:#b9aec2; }
+
+/* ---------- R4 · Rodadas: días como tablero, pista de asfalto para los tipos y cronograma ---------- */
+.rc-rod{ background:var(--rc-papel); padding-bottom:clamp(56px,7vw,96px); }
+.rc-rod__head{ display:grid; gap:28px; align-items:end; }
+.rc-rod__intro .lead{ margin:4px 0 0; color:var(--rc-gris); }
+.rc-rod__foto{ aspect-ratio:16/10; clip-path:polygon(0 0,100% 0,100% 100%,0 86%); }
+.rc-rod__foto img{ object-position:50% 72%; }
+/* Jueves / Domingo: dos paneles en paralelogramo, como dorsales gigantes */
+.rc-dias{ display:grid; gap:12px; margin-top:clamp(32px,5vw,56px); }
+.rc-dia{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:26px 26px 24px; color:#fff; background:var(--rc-negro);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%); overflow:hidden; }
+.rc-dia--rojo{ background:var(--rc-rojo-osc); }
+.rc-dia h3{ margin:0; font:400 clamp(3rem,2rem + 5vw,5.6rem)/.85 var(--display-marca); font-style:italic; text-transform:uppercase; letter-spacing:-.02em;
+  color:#fff; text-shadow:-.04em 0 0 rgba(227,58,58,.85),-.08em 0 0 rgba(86,52,167,.75); }
+.rc-dia--rojo h3{ text-shadow:-.04em 0 0 rgba(5,4,5,.55),-.08em 0 0 rgba(86,52,167,.8); }
+.rc-dia p{ margin:0; max-width:40ch; color:#efe9f3; }
+.rc-dia__tag{ padding:.4em .7em; font:700 .7rem/1 var(--texto); letter-spacing:.16em; text-transform:uppercase; color:var(--rc-negro); background:#f4f1f7; transform:skewX(-9deg); }
+.rc-dia__meta{ display:inline-flex; align-items:center; gap:.5em; margin-top:4px; font-weight:700; font-size:.9rem; }
+.rc-dia::after{ content:""; position:absolute; right:22px; top:22px; width:64px; height:24px; background:var(--cuadro); background-size:8px 8px; opacity:.55; transform:skewX(-9deg); }
+
+/* Pista: franja de asfalto a todo el ancho con bordes de carril y línea central discontinua */
+.rc-pista{ position:relative; margin-top:clamp(48px,7vw,88px); background:#121014; color:#f4f1f7;
+  border-block:4px solid #f4f1f7; outline:6px solid #121014; outline-offset:0; }
+.rc-pista__in{ position:relative; display:grid; gap:24px; padding-block:clamp(40px,6vw,72px); }
+.rc-sub{ margin:0 0 18px; font:400 clamp(1.5rem,1.2rem + 1.4vw,2.3rem)/1 var(--display-marca); font-style:italic; text-transform:uppercase; letter-spacing:-.005em; }
+.rc-pista .rc-sub{ color:#fff; text-shadow:-.05em 0 0 rgba(227,58,58,.85); }
+.rc-tipos{ position:relative; list-style:none; margin:0; padding:0 0 0 46px; display:grid; gap:30px; }
+/* Línea de carretera (vertical en móvil) con un hito por tipo */
+.rc-tipos::before{ content:""; position:absolute; left:16px; top:6px; bottom:6px; width:4px; color:#f2b33d;
+  background:repeating-linear-gradient(180deg,currentColor 0 18px,transparent 18px 32px); }
+.rc-tipos li{ position:relative; }
+.rc-tipos .ico{ position:absolute; left:-46px; top:-4px; width:36px; height:36px; padding:7px; color:#fff; background:var(--rc-rojo-osc);
+  border:2px solid #121014; transform:skewX(-9deg); }
+.rc-tipos li:nth-child(2) .ico{ background:var(--rc-morado); }
+.rc-tipos li:nth-child(3) .ico{ background:var(--rc-negro); border-color:#f4f1f7; }
+.rc-tipos h4{ margin:0 0 6px; font:400 1.3rem/1.1 var(--display-marca); font-style:italic; text-transform:uppercase; color:#fff; }
+.rc-tipos p{ margin:0; font-size:.95rem; color:#cfc6d6; max-width:42ch; }
+.rc-pista__foto{ aspect-ratio:16/9; clip-path:polygon(6% 0,100% 0,94% 100%,0 100%); }
+.rc-pista__foto{ position:relative; }
+.rc-pista__foto img{ object-position:50% 78%; }
+
+/* Próximas rodadas: cronograma tipo tablero de carrera */
+.rc-prox{ margin-top:clamp(48px,7vw,80px); }
+.rc-prox__head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin-bottom:8px; }
+.rc-prox__head .rc-sub{ margin:0; color:var(--rc-tinta); text-shadow:-.05em 0 0 rgba(227,58,58,.5); }
+.rc-prox .chip-aviso{ font-size:.82rem; }
+.rc-eventos{ list-style:none; margin:0; padding:0; }
+.rc-eventos li{ position:relative; display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center; padding:18px 0; }
+.rc-eventos li::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:3px; color:var(--rc-tinta); background:var(--rc-pista); opacity:.55; }
+.rc-ev__dia{ display:grid; place-content:center; text-align:center; width:84px; height:72px; color:#fff; background:var(--rc-negro); transform:skewX(-9deg); }
+.rc-ev--esp .rc-ev__dia{ background:var(--rc-rojo-osc); }
+.rc-ev__dia b{ font:400 1.7rem/1 var(--display-marca); font-style:italic; letter-spacing:.01em; }
+.rc-ev__dia small{ margin-top:4px; font:700 .62rem/1 var(--texto); letter-spacing:.14em; text-transform:uppercase; color:#e2dbe7; }
+.rc-ev__info{ min-width:0; }
+.rc-ev__info h4{ margin:.4em 0 .2em; font:700 1.05rem/1.25 var(--texto); color:var(--rc-tinta); }
+.rc-ev__info p{ display:flex; align-items:flex-start; gap:.4em; margin:0; font-size:.9rem; color:var(--rc-gris); }
+.rc-ev__info p .ico{ margin-top:.2em; color:var(--rojo); }
+.rc-prox .nota{ margin-top:18px; color:var(--rc-gris); max-width:72ch; }
+
+@media (min-width:900px){
+  .rc-rod__head{ grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr); gap:56px; }
+  .rc-rod__foto{ aspect-ratio:524/600; clip-path:polygon(14% 0,100% 0,100% 100%,0 100%); margin-bottom:-8px; }
+  .rc-rod__foto img{ object-position:50% 100%; }
+  .rc-dias{ grid-template-columns:1fr 1fr; gap:0; }
+  .rc-dia{ padding:34px 56px 30px 34px; clip-path:polygon(0 0,100% 0,calc(100% - 40px) 100%,0 100%); }
+  .rc-dia--rojo{ margin-left:-28px; padding-left:62px; clip-path:polygon(40px 0,100% 0,100% 100%,0 100%); }
+  .rc-pista__in{ grid-template-columns:minmax(0,1fr) 300px; grid-template-rows:auto 1fr; column-gap:56px; }
+  .rc-pista .rc-sub{ grid-column:1; }
+  .rc-pista__foto{ grid-column:2; grid-row:1 / span 2; aspect-ratio:auto; height:calc(100% + 2 * clamp(40px,6vw,72px) + 48px); margin-block:calc(-1 * clamp(40px,6vw,72px) - 24px);
+    clip-path:polygon(18% 0,100% 0,100% 100%,0 100%); box-shadow:none; }
+  /* La imagen sobra un 14% por arriba: así nunca asoma el icono de la captura original */
+  .rc-pista__foto img{ position:absolute; left:0; bottom:0; width:100%; height:114%; object-position:50% 100%; }
+  /* Línea de carretera horizontal con los hitos encima */
+  .rc-tipos{ grid-column:1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; padding:56px 0 0; }
+  .rc-tipos::before{ left:0; right:-56px; top:16px; bottom:auto; width:auto; height:4px;
+    background:repeating-linear-gradient(90deg,currentColor 0 26px,transparent 26px 44px); }
+  .rc-tipos .ico{ left:0; top:-58px; }
+  .rc-tipos li:nth-child(2){ margin-top:28px; }
+  .rc-tipos li:nth-child(2) .ico{ top:-86px; }
+  .rc-eventos li{ grid-template-columns:110px minmax(0,1fr); gap:28px; padding:20px 0; }
+  .rc-ev__info{ display:grid; grid-template-columns:150px minmax(0,1fr) minmax(0,1.2fr); align-items:center; gap:4px 24px; }
+  .rc-ev__info .evento__estado{ justify-self:start; }
+  .rc-ev__info h4{ margin:0; font:400 1.25rem/1.1 var(--display-marca); font-style:italic; text-transform:uppercase; }
+}
+
+/* ---------- R5 · El club en cifras: tablero con velocímetro ---------- */
+.rc-cifras{ position:relative; background:var(--rc-negro); color:#f4f1f7; overflow:hidden; }
+.rc-cifras > .ed-cuadros{ --ed-q:12px; opacity:.9; }
+.rc-cifras__in{ padding-block:clamp(44px,6vw,80px) clamp(48px,6vw,88px); }
+.rc-cifras__tit{ margin:0 0 clamp(24px,4vw,40px); }
+.rc-tablero{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 20px; }
+.rc-tablero li{ position:relative; display:flex; flex-direction:column; gap:8px; padding-left:18px; }
+/* Separador inclinado, como las líneas del tablero */
+.rc-tablero li::before{ content:""; position:absolute; left:0; top:4px; bottom:4px; width:3px; background:#3a3142; transform:skewX(-9deg); }
+.rc-tablero li:nth-child(3)::before{ background:var(--rc-rojo); }
+.rc-tablero b{ font:400 clamp(2.4rem,1.5rem + 3.6vw,4.4rem)/.9 var(--display-marca); font-style:italic; letter-spacing:-.01em; color:#fff;
+  font-variant-numeric:tabular-nums; white-space:nowrap; padding-right:.08em; }
+.rc-tablero li:nth-child(3) b{ color:#ff6b6b; }
+.rc-tablero small{ font-size:.86rem; letter-spacing:.06em; line-height:1.35; color:#b9aec2; }
+.rc-tablero__ppal{ grid-column:1 / -1; padding:0 0 0 18px; }
+.rc-tablero__ppal b{ position:relative; font-size:clamp(4rem,2.6rem + 6vw,8.4rem);
+  background:linear-gradient(180deg,#fff 0%,#EBE7EE 38%,#8d8297 54%,#f4f1f7 66%,#B2A2BB 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(-.035em 0 0 rgba(227,58,58,.8)); }
+.rc-velo{ width:min(220px,56%); height:auto; margin:0 0 -6px; overflow:visible; }
+.rc-velo path,.rc-velo g{ fill:none; stroke-linecap:round; }
+.rc-velo__arco{ stroke:#3a3142; stroke-width:10; }
+.rc-velo__rojo{ stroke:var(--rc-rojo); stroke-width:10; }
+.rc-velo__marcas{ stroke:#b9aec2; stroke-width:3; }
+.rc-velo__aguja{ stroke:#f4f1f7; stroke-width:5; transform-origin:110px 114px; }
+.rc-velo__eje{ fill:var(--rc-rojo); stroke:#050405; stroke-width:3; }
+@keyframes rc-aguja{ 0%{ transform:rotate(-120deg); } 70%{ transform:rotate(8deg); } 100%{ transform:rotate(0); } }
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .rc-velo__aguja{ animation:rc-aguja linear both; animation-timeline:view(); animation-range:entry 20% cover 50%; }
+  }
+}
+@media (min-width:900px){
+  .rc-tablero{ grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)); align-items:end; gap:0 28px; }
+  .rc-tablero__ppal{ grid-column:auto; }
+  .rc-tablero li:not(.rc-tablero__ppal){ padding-bottom:6px; }
+}
+
+/* ---------- R6 · Portal de miembro: lista de pits y carnet como licencia de piloto ---------- */
+.rc-portal{ background:var(--rc-papel); }
+.rc-portal__grid{ display:grid; gap:48px; align-items:center; }
+.rc-portal__texto .lead{ margin:4px 0 28px; color:var(--rc-gris); }
+.rc-portal__lista{ list-style:none; margin:0 0 32px; padding:0; display:grid; gap:0 32px; }
+.rc-portal__lista li{ position:relative; display:grid; grid-template-columns:auto 1fr; gap:14px; padding:16px 0; }
+.rc-portal__lista li::before{ content:""; position:absolute; left:0; right:0; top:0; height:3px; color:var(--rc-tinta); background:var(--rc-pista); opacity:.45; }
+.rc-portal__lista .ico{ width:24px; height:24px; margin-top:2px; color:var(--rc-morado); }
+.rc-portal__lista .rc-portal__rojo{ color:var(--rojo); }
+.rc-portal__lista h3{ margin:0 0 .25em; font:400 1.02rem/1.15 var(--display-marca); font-style:italic; text-transform:uppercase; color:var(--rc-tinta); }
+.rc-portal__lista p{ margin:0; font-size:.92rem; color:var(--rc-gris); }
+.rc-portal__mock{ padding:12px 14px 22px 0; }
+.rc-portal .carnet{ max-width:440px; border-radius:6px; transform:rotate(-3deg); transition:transform .4s var(--ease);
+  background:linear-gradient(135deg,transparent 0 76%,var(--rc-rojo-osc) 76% 81%,var(--rc-morado) 81% 85%,transparent 85%),var(--rc-negro);
+  border:1px solid #3a3142; box-shadow:14px 14px 0 var(--rc-rojo); }
+.rc-portal .carnet:hover{ transform:rotate(0); }
+.rc-portal .carnet::before{ display:none; }
+.rc-portal .carnet__top b{ font-family:var(--display-marca); font-weight:400; font-style:italic; text-transform:uppercase; }
+.rc-portal .carnet__avatar{ border-radius:4px; background:var(--rc-morado); transform:skewX(-9deg); }
+.rc-portal .carnet__insignias span{ border-radius:2px; }
+.rc-portal .carnet__cuadros{ height:12px; background-size:12px 12px; opacity:.9; --q:12px; }
+@media (min-width:640px){ .rc-portal__lista{ grid-template-columns:1fr 1fr; } }
+@media (min-width:1024px){ .rc-portal__grid{ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:72px; } }
+@media (prefers-reduced-motion:reduce){ .rc-portal .carnet,.rc-portal .carnet:hover{ transition:none; } }
