@@ -4,7 +4,7 @@ import { reglas, validarPaso, OPCIONES } from './validacion.js';
 import { esc, icono, fmtFecha } from './ui-comun.js';
 
 const ANIO = new Date().getFullYear();
-export const MODELOS_HUNK = ['Hunk 115R', 'Hunk 125R', 'Hunk 150', 'Hunk 150 XT', 'Hunk 160R', 'Hunk 160R 4V', 'Otra referencia Hero'];
+export const MODELOS_HUNK = ['Hunk 125R', 'Hunk 150', 'Hunk 150 XT', 'Hunk 160R', 'Hunk 160R 4V', 'Otra referencia Hero'];
 
 /*
  Campo: { n: nombre con ruta (personal.nombres), l: etiqueta, t: tipo, r: reglas[], op: clave de OPCIONES,
