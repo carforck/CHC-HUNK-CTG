@@ -99,17 +99,15 @@
   <div class="ed-hero__escena">
     <div class="ed-hero__fondo" aria-hidden="true"></div>
     <figure class="ed-hero__foto">
-      <!-- Clips reales del TikTok @clubhunkcartagena (sin audio). Escritorio: tríptico 1440x854; móvil: vertical 480x854. -->
+      <!-- Video ilustrativo generado con IA (Gemini), recortado a 6 s sin la escena de pista. Sin audio. -->
       <video class="ed-hero__video" autoplay muted loop playsinline preload="metadata"
-             poster="recursos/video/hero-rodadas-poster.webp"
-             aria-label="Video de las motos del club: rodadas por carretera, filas de motos de noche y salidas por trocha">
-        <source src="recursos/video/hero-rodadas-movil.mp4" type="video/mp4" media="(max-width: 599.98px)">
-        <source src="recursos/video/hero-rodadas-movil.webm" type="video/webm" media="(max-width: 599.98px)">
-        <source src="recursos/video/hero-rodadas.mp4" type="video/mp4">
-        <source src="recursos/video/hero-rodadas.webm" type="video/webm">
+             poster="recursos/video/hero-ia-poster.webp"
+             aria-label="Video ilustrativo: grupo de motos rodando de noche por la ciudad amurallada y por el malecón de Cartagena">
+        <source src="recursos/video/hero-ia.mp4" type="video/mp4">
+        <source src="recursos/video/hero-ia.webm" type="video/webm">
         <img src="recursos/fotos/rodada-nocturna.webp" alt="Rodada nocturna del club por las calles de Cartagena" width="527" height="703">
       </video>
-      <figcaption>Nuestras rodadas · Cartagena</figcaption>
+      <figcaption>Video ilustrativo hecho con IA</figcaption>
     </figure>
     <div class="ed-hero__velo" aria-hidden="true"></div>
     <div class="contenedor ed-hero__capa">
@@ -383,6 +381,18 @@
       <h2 id="feed-titulo" data-reveal="up">Así se vive el <span class="cromo">CHC</span></h2>
       <p class="lead" data-reveal="up" data-delay="100">Rodadas, entregas de jerseys, miradores y más. Videos con más de 12.6K vistas en TikTok. Síguenos y no te pierdas la próxima.</p>
     </header>
+    <!-- Video real: clips del TikTok @clubhunkcartagena (tríptico en escritorio, vertical en móvil) -->
+    <figure class="ed-real" data-reveal="up">
+      <video class="ed-real__video" autoplay muted loop playsinline preload="none"
+             poster="recursos/video/hero-rodadas-poster.webp"
+             aria-label="Video real de las rodadas del club: carretera, filas de motos de noche y salidas por trocha">
+        <source src="recursos/video/hero-rodadas-movil.mp4" type="video/mp4" media="(max-width: 599.98px)">
+        <source src="recursos/video/hero-rodadas-movil.webm" type="video/webm" media="(max-width: 599.98px)">
+        <source src="recursos/video/hero-rodadas.mp4" type="video/mp4">
+        <source src="recursos/video/hero-rodadas.webm" type="video/webm">
+      </video>
+      <figcaption><span class="punto-vivo" aria-hidden="true"></span>Nuestras rodadas de verdad · clips de TikTok</figcaption>
+    </figure>
     <div id="feed-root"></div>
   </div>
 </section>

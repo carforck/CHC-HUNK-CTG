@@ -621,3 +621,7 @@
 .toast{ border-radius:var(--r-sm); }
 .dlg-caja{ border-radius:var(--r); }
 .dlg-cab{ background:#fff; }
+
+/* Sin rayita decorativa antes de los títulos pequeños */
+.eyebrow::before,.tema-claro .eyebrow::before{ content:none; display:none; }
+.eyebrow{ gap:0; }

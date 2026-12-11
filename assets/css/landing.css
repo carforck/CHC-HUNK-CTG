@@ -622,15 +622,16 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
 }
 @media (min-width:600px) and (max-width:899.98px){ .ed-hero__foto{ --ct:calc(var(--header-h) + 300px); --cb:300px; } }
 
-/* Escritorio: foto vertical a altura completa; arranca como tarjeta a la derecha (escala + desplazamiento) */
+/* Escritorio: el video ocupa toda la escena y se recorta con clip-path:
+   arranca como tarjeta a la derecha y se abre hasta pantalla completa (video horizontal 16:9). */
 @media (min-width:900px){
-  .ed-hero__foto{ --s0:.62; --borde:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)));
-    --w:calc(100vh * 527 / 703); --dx0:calc(50vw - var(--borde) - var(--w) * var(--s0) / 2); --dy0:16vh;
-    top:0; left:50%; height:100%; width:var(--w); margin-left:calc(var(--w) / -2);
-    translate:calc(var(--dx0) * (1 - var(--p))) calc(var(--dy0) * (1 - var(--p)));
-    scale:calc(var(--s0) + (1 - var(--s0)) * var(--p));
-    border-radius:calc(14px * (1 - var(--p))); }
-  .ed-hero__foto figcaption{ font-size:.8rem; }
+  .ed-hero__foto{ --borde:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)));
+    --cw:min(40vw,560px); --ct:calc(var(--header-h) + 13vh); --cb:5vh;
+    --cl:calc(100vw - var(--borde) - var(--cw));
+    inset:0;
+    clip-path:inset(calc(var(--ct) * (1 - var(--p))) calc(var(--borde) * (1 - var(--p))) calc(var(--cb) * (1 - var(--p))) calc(var(--cl) * (1 - var(--p))) round calc(14px * (1 - var(--p)))); }
+  .ed-hero__video{ object-position:center; }
+  .ed-hero__foto figcaption{ font-size:.8rem; left:auto; right:calc(var(--borde) + 12px); bottom:calc(var(--cb) + 12px); }
 }
 
 /* Escena fija mientras dura el crecimiento (solo con soporte y sin reduced-motion) */
@@ -793,3 +794,27 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
   /* La 115R es una tarjeta estática: su detalle va más lento */
   .maq--sin .ed-cuadros{ animation-duration:4s; }
 }
+
+/* ===== Video real del club en "Así se vive el CHC" ===== */
+.ed-real{ position:relative; margin:0 0 clamp(28px,4vw,48px); border-radius:var(--r-lg,14px); overflow:hidden; background:#050405;
+  aspect-ratio:1440/854; box-shadow:0 0 0 1px rgba(255,255,255,.08); }
+.ed-real__video{ display:block; width:100%; height:100%; object-fit:cover; }
+.ed-real figcaption{ position:absolute; left:12px; bottom:12px; display:flex; align-items:center; gap:.5em; padding:6px 10px;
+  font:600 .72rem/1 var(--texto); letter-spacing:.14em; text-transform:uppercase; color:#fff; background:rgba(5,4,5,.72); border-radius:4px; }
+@media (max-width:599.98px){ .ed-real{ aspect-ratio:9/16; max-height:80vh; margin-inline:auto; } }
+
+/* ===== Hero: video de fondo a pantalla completa (sin efecto de scroll) ===== */
+.ed-hero{ --p:1; height:auto !important; animation:none !important; }
+.ed-hero__escena{ position:relative !important; height:auto; min-height:100vh; min-height:100svh; }
+.ed-hero__fondo{ display:none; }
+.ed-hero__foto{ inset:0 !important; clip-path:none !important; translate:none !important; scale:none !important;
+  width:auto !important; height:auto !important; margin:0 !important; border-radius:0 !important; }
+.ed-hero__video{ object-position:center; }
+.ed-hero__velo{ opacity:1; background:linear-gradient(90deg,rgba(3,2,3,.78) 0%,rgba(3,2,3,.45) 45%,rgba(3,2,3,.15) 75%),
+  linear-gradient(180deg,rgba(3,2,3,.55),transparent 30%,transparent 65%,rgba(3,2,3,.85)); }
+.ed-hero__foto figcaption{ opacity:.85; z-index:3; top:auto !important; left:auto !important; right:var(--gutter); bottom:14px; }
+@media (max-width:899.98px){ .ed-hero__velo{ background:linear-gradient(180deg,rgba(3,2,3,.7),rgba(3,2,3,.25) 40%,rgba(3,2,3,.9)); } }
+
+/* Sin rayita decorativa antes de los títulos pequeños */
+.eyebrow::before,.tema-claro .eyebrow::before{ content:none; display:none; }
+.eyebrow{ gap:0; }
