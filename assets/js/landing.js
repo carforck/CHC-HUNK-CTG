@@ -377,6 +377,98 @@
     });
   }
 
+  /* ---------- 10. Ideas Shaft (2026-12-11): cortina roja en los H2 de sección ----------
+     Sin JS, sin IO o con reduced-motion no se hace nada: el título se ve tal cual.
+     El texto se envuelve en .cortina__caja > .cortina__txt (el id y aria del h2 no cambian). */
+  function initCortina() {
+    if (reduce() || !hasIO) return;
+    const titulos = $$('main section h2').filter((h) =>
+      !h.closest('#maquinas, .ed-hero') && !h.classList.contains('rc-placa'));
+    titulos.forEach((h) => {
+      const caja = document.createElement('span');
+      const txt = document.createElement('span');
+      caja.className = 'cortina__caja';
+      txt.className = 'cortina__txt';
+      while (h.firstChild) txt.appendChild(h.firstChild);
+      caja.appendChild(txt);
+      h.appendChild(caja);
+      h.classList.add('cortina');
+    });
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('cortina--ok');
+        obs.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
+    titulos.forEach((h) => io.observe(h));
+  }
+
+  /* ---------- 11. Scroll suave ligero (solo puntero fino, sin reduced-motion) ----------
+     Solo suaviza la rueda del mouse: teclado, barra, anclas y táctil siguen nativos.
+     Sigue disparando 'scroll' real, así el header que se oculta y el scroll-spy no cambian. */
+  function initScrollSuave() {
+    if (reduce() || !mqFino.matches) return;
+    let objetivo = 0, actual = 0, raf = 0, activo = false;
+    const parar = () => {
+      if (!activo) return;
+      activo = false; cancelAnimationFrame(raf); doc.style.scrollBehavior = '';
+    };
+    const paso = () => {
+      actual += (objetivo - actual) * 0.16;
+      if (Math.abs(objetivo - actual) < 0.6) actual = objetivo;
+      window.scrollTo(0, actual);
+      if (actual === objetivo) parar(); else raf = requestAnimationFrame(paso);
+    };
+    // ¿Hay un contenedor con scroll vertical propio bajo el cursor? Entonces no se toca.
+    const scrollPropio = (el, dy) => {
+      for (; el && el !== document.body && el !== doc; el = el.parentElement) {
+        const oy = getComputedStyle(el).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
+          if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+        }
+      }
+      return false;
+    };
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (getComputedStyle(document.body).overflowY === 'hidden') return; // intro de carga o menú abierto
+      if (scrollPropio(e.target, e.deltaY)) return;
+      const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1);
+      if (!activo) { actual = objetivo = window.scrollY; }
+      objetivo = Math.max(0, Math.min(doc.scrollHeight - window.innerHeight, objetivo + d));
+      e.preventDefault();
+      if (!activo) { activo = true; doc.style.scrollBehavior = 'auto'; raf = requestAnimationFrame(paso); }
+    }, { passive: false });
+    // Cualquier otra forma de desplazarse (teclado, clic en ancla, barra) cancela la inercia
+    ['keydown', 'mousedown', 'touchstart'].forEach((t) => window.addEventListener(t, parar, passive));
+  }
+
+  /* ---------- 12. CTA magnéticos sutiles (máx. 6 px, solo puntero fino) ---------- */
+  function initCtaMagnetico() {
+    if (reduce() || !mqFino.matches) return;
+    const MAX = 6;
+    $$('.btn-cta, .btn-primario, .cta-final .btn').forEach((el) => {
+      if (el.hasAttribute('data-magnetic')) return;
+      let raf = 0;
+      el.addEventListener('pointermove', (e) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect();
+          const dx = ((e.clientX - r.left) / r.width - 0.5) * 2 * MAX;
+          const dy = ((e.clientY - r.top) / r.height - 0.5) * 2 * (MAX * 0.6);
+          el.style.transition = 'transform .15s ease-out, background-color .2s';
+          el.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+        });
+      }, passive);
+      el.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(raf);
+        el.style.transition = 'transform .45s cubic-bezier(.2,.8,.2,1), background-color .2s';
+        el.style.transform = '';
+      });
+    });
+  }
+
   let iniciado = false;
   function init() {
     if (iniciado) return;
@@ -390,6 +482,9 @@
     initParallax();
     initPointerFx();
     initCarrusel();
+    initCortina();
+    initScrollSuave();
+    initCtaMagnetico();
   }
 
   // Con defer, esperamos a DOMContentLoaded para que feed.js ya haya montado su DOM

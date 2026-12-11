@@ -1170,3 +1170,72 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
       var(--rc-negro);
   }
 }
+
+/* ================= Ideas Shaft (2026-12-11) =================
+   1) Un solo acento: rojo CHC (CTAs, resaltados, números, placas). El morado queda solo en la estela de los títulos.
+      #maquinas (otro trabajo) y el feed de TikTok (feed.css) no se tocan aquí.
+   2) Cortina roja que descubre los H2 (la pone landing.js; sin JS / reduced-motion no hay cortina).
+   3) Statement oscuro entre Máquinas y Rodadas.
+   4) Scroll suave y CTA magnéticos: solo JS (landing.js), nada que ocultar aquí. */
+
+/* -- 1 · Acento único -- */
+/* (sin tocar tokens globales: feed.css los usa y el feed no se modifica) */
+::selection{ background:var(--rojo-br); color:#fff; }
+:focus-visible{ outline-color:var(--rojo-br); box-shadow:0 0 0 4px rgba(227,58,58,.22); }
+body > .scroll-progress{ background:var(--rojo-br); box-shadow:none; }
+.site-header.is-scrolled{ border-color:rgba(244,241,247,.08); }
+.marca img{ filter:none; }
+.nav{ background:var(--sup); }
+.nav__lista a::after{ color:var(--rojo-br); }
+@media (min-width:1100px){ .nav__lista a::after{ background:var(--rojo-br); } }
+/* Botón secundario: negro neutro (el rojo queda solo para "Únete / Quiero ser parte") */
+.btn-primario{ background:var(--rc-negro); color:#fff; }
+.btn-primario:hover{ background:#2a2230; }
+.grad-txt,.tema-claro .grad-txt,.tema-claro h2 .grad-txt,.tema-claro h2 .cromo{ color:var(--rojo); }
+.ed-modulos__n{ color:var(--rojo); }
+.rc-tipos li:nth-child(2) .ico{ background:#2a2530; }
+.rc-tipos::before{ color:#f4f1f7; opacity:.55; }
+.rc-portal__lista .ico{ color:var(--rc-tinta); }
+.rc-portal .carnet{ background:linear-gradient(135deg,transparent 0 76%,var(--rc-rojo-osc) 76% 82%,#f4f1f7 82% 83.5%,transparent 83.5%),var(--rc-negro); }
+.rc-portal .carnet__avatar{ background:var(--rc-rojo-osc); }
+.carnet__insignias svg{ color:var(--rojo-br); }
+.faq details[open]{ border-color:rgba(227,58,58,.55); }
+.faq summary::after{ background-color:rgba(244,241,247,.1); }
+.faq summary:hover::after{ background-color:rgba(227,58,58,.55); }
+.faq__resp a{ color:#ff6b6b; }
+.footer__col .ico,.footer__datos .ico{ color:var(--rojo-br); }
+.redes a:hover{ background:var(--rojo); border-color:var(--rojo-br); }
+
+/* -- 2 · Cortina en los H2 --
+   .cortina__caja es inline-block: el bloque rojo mide lo que mide el texto, no todo el ancho. */
+.cortina__caja{ position:relative; display:inline-block; max-width:100%; vertical-align:top; }
+.cortina__txt{ display:block; }
+.cortina__caja::after{ content:""; position:absolute; inset:-.02em -.14em -.04em -.18em; background:var(--rc-rojo);
+  transform:scaleX(0); transform-origin:left center; pointer-events:none; }
+.cortina:not(.cortina--ok) .cortina__txt{ opacity:0; }
+.cortina--ok .cortina__txt{ animation:cortina-txt .95s linear both; }
+.cortina--ok .cortina__caja::after{ animation:cortina-barre .95s cubic-bezier(.77,0,.18,1) both; }
+.rc-tit.cortina{ animation:none; }
+@keyframes cortina-barre{
+  0%{ transform:scaleX(0); transform-origin:left center; }
+  48%{ transform:scaleX(1); transform-origin:left center; }
+  52%{ transform:scaleX(1); transform-origin:right center; }
+  100%{ transform:scaleX(0); transform-origin:right center; } }
+@keyframes cortina-txt{ 0%,49.9%{ opacity:0; } 50%,100%{ opacity:1; } }
+@media (prefers-reduced-motion:reduce){
+  .cortina .cortina__txt{ opacity:1!important; animation:none!important; }
+  .cortina .cortina__caja::after{ display:none; }
+}
+
+/* -- 3 · Statement -- */
+.rc-statement{ position:relative; display:flex; flex-direction:column; justify-content:center; min-height:86vh; min-height:86svh;
+  background:var(--rc-negro); color:#f4f1f7; overflow:hidden; }
+.rc-statement__in{ padding-block:clamp(72px,10vw,128px); }
+.rc-statement__txt{ margin:0; max-width:16ch; font:400 clamp(2.6rem,1rem + 6.4vw,7.2rem)/.95 var(--display-marca); font-style:italic;
+  text-transform:uppercase; letter-spacing:-.01em; text-wrap:balance; color:#f4f1f7;
+  text-shadow:-.035em 0 0 rgba(227,58,58,.6); }
+.rc-statement__bloque{ display:inline-block; padding:.02em .2em .04em .14em; margin-right:.05em; color:#fff; background:var(--rc-rojo);
+  text-shadow:none; transform:skewX(-9deg); }
+.rc-statement__firma{ margin:clamp(28px,4vw,44px) 0 0; font:700 .78rem/1 var(--texto); letter-spacing:.2em; text-transform:uppercase; color:#b9aec2; }
+.rc-statement > .ed-cuadros{ --ed-q:12px; opacity:.9; }
+@media (max-width:599.98px){ .rc-statement{ min-height:72svh; } .rc-statement__txt{ max-width:none; } }
