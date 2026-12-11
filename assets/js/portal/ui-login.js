@@ -96,6 +96,11 @@ formIngreso.addEventListener('submit', async (e) => {
   await conCarga($('#btn-ingresar'), async () => {
     try {
       const r = await auth.ingresar(correo, password);
+      if (!r?.miembro) {
+        toast('Tu cuenta está confirmada. Completa tu ficha para terminar el registro.', 'info', 3000);
+        setTimeout(() => location.assign('registro.html?completar=1'), 600);
+        return;
+      }
       const nombre = r?.miembro?.personal?.nombres?.split(' ')[0];
       toast(nombre ? `¡Hola, ${nombre}! Entrando a tu panel…` : 'Ingreso correcto. Entrando a tu panel…', 'ok', 2500);
       setTimeout(() => location.assign('panel.html'), 500);

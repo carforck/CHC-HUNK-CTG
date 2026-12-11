@@ -44,6 +44,30 @@ let actual = Math.min(borrador?.paso || 0, IDS.length - 1);
 let maxAlcanzado = Math.max(actual, borrador?.max || 0);
 let enTransicion = false;
 
+/* Modo "completar ficha": la cuenta ya existe y está confirmada, pero no tiene ficha
+   (p. ej. confirmó el correo en otro navegador). No se pide contraseña. */
+let completando = null;   // { correo } cuando aplica
+const CLAVE_INTERNA = 'Completar-ficha-1';   // solo para pasar la validación del paso; no se envía
+
+async function prepararModo() {
+  if (MODO !== 'supabase') return true;
+  let s = null;
+  try { s = await auth.sesion(); } catch { s = null; }
+  if (s?.miembro) { location.replace('panel.html'); return false; }
+  if (!s?.usuario) {
+    if (new URLSearchParams(location.search).has('completar')) { location.replace('index.html'); return false; }
+    return true;
+  }
+  completando = { correo: String(s.usuario.correo || '').toLowerCase() };
+  const cuenta = PASOS.find(p => p.id === 'cuenta');
+  cuenta.titulo = 'Consentimiento';
+  cuenta.intro = 'Tu cuenta ya está creada y confirmada. Solo falta aceptar cómo cuidamos tus datos.';
+  cuenta.campos = cuenta.campos.filter(c => !['cuenta.password', 'cuenta.password2'].includes(c.n));
+  datos.personal = { ...datos.personal, correo: completando.correo };
+  datos.cuenta = { ...datos.cuenta, password: CLAVE_INTERNA, password2: CLAVE_INTERNA };
+  return true;
+}
+
 function mezclar(a, b) {
   for (const k of Object.keys(b || {})) {
     if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k])) a[k] = mezclar(a[k] && typeof a[k] === 'object' ? a[k] : {}, b[k]);
@@ -136,7 +160,7 @@ function renderResumen() {
   $('#resumen').innerHTML = secciones + `<article class="res-sec"><header><h3>${icono('lock')}Cuenta y consentimiento</h3>
       <button type="button" class="btn btn-suave btn-sm" data-ir="${PASOS.length - 1}" aria-label="Editar cuenta y consentimiento">${icono('edit')}Editar</button></header>
       <dl><div><dt>Correo de acceso</dt><dd>${esc(datos.personal?.correo || '—')}</dd></div>
-      <div><dt>Contraseña</dt><dd>${c.password ? '••••••••' : 'Pendiente'}</dd></div>
+      <div><dt>Contraseña</dt><dd>${completando ? 'Ya creada' : c.password ? '••••••••' : 'Pendiente'}</dd></div>
       <div><dt>Tratamiento de datos (Ley 1581)</dt><dd>${ok(c.datos)}</dd></div>
       <div><dt>Datos de salud en emergencias</dt><dd>${ok(c.salud)}</dd></div>
       <div><dt>Reglamento del club</dt><dd>${ok(c.reglamento)}</dd></div></dl></article>`;
@@ -239,7 +263,9 @@ async function enviar() {
   }
   await conCarga(btnSig, async () => {
     try {
-      const r = await auth.registrar(construirFicha(datos), datos.cuenta.password);
+      const r = completando
+        ? await auth.completarFicha(construirFicha(datos))
+        : await auth.registrar(construirFicha(datos), datos.cuenta.password);
       borrarSS(CLAVE);
       exito(r);
     } catch (e) {
@@ -305,13 +331,15 @@ function iniciar() {
   // Evita que Enter en un input de texto envíe el paso sin querer en textarea
   form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'TEXTAREA') e.stopPropagation(); });
 
-  if (borrador?.datos) toast('Recuperamos el borrador de tu solicitud.', 'info', 3500);
+  if (completando) {
+    const el = form.querySelector('[name="personal.correo"]');
+    if (el) { el.value = completando.correo; el.readOnly = true; }
+    toast(`Entraste como ${completando.correo}. Completa tu ficha para terminar el registro.`, 'info', 5000);
+  } else if (borrador?.datos) toast('Recuperamos el borrador de tu solicitud.', 'info', 3500);
   if (IDS[actual] === 'resumen') renderResumen();
 }
 
-try {
-  iniciar();
-} catch (e) {
+prepararModo().then((seguir) => { if (seguir) iniciar(); }).catch((e) => {
   console.error(e);
   cuerpo.innerHTML = `<div class="vacio">${icono('alert')}<h3>No pudimos cargar el formulario</h3><p>${esc(mensajeError(e))}</p><button type="button" class="btn btn-primario" onclick="location.reload()">Reintentar</button></div>`;
-}
+});

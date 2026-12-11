@@ -358,6 +358,11 @@ function salidaRodada(datos, r) {
 // API pública del adaptador (mismo contrato que adaptadores/supabase.js)
 // ================================================================
 export const auth = {
+  /** En demo el registro siempre crea la ficha: no hay cuentas sin ficha. */
+  async completarFicha() {
+    throw new ErrorPortal('En modo demo la ficha se crea al registrarte.', 'validacion');
+  },
+
   async registrar(datosFicha, password) {
     await esperar();
     const datos = await db();

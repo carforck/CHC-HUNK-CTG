@@ -677,7 +677,7 @@ async function iniciar() {
   try { sesion = await auth.sesion(); } catch { sesion = null; }
   if (!sesion || !sesion.usuario) { location.replace('index.html'); return; }
   yo = sesion.miembro || await miembros.actual();
-  if (!yo) { location.replace('index.html'); return; }
+  if (!yo) { location.replace('registro.html?completar=1'); return; }
   lider = esLider(yo);
   construirNav();
   eventos();

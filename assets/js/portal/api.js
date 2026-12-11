@@ -73,7 +73,7 @@ function delegar(seccion, nombres) {
   return Object.freeze(obj);
 }
 
-export const auth = delegar('auth', ['registrar', 'ingresar', 'salir', 'sesion', 'recuperar', 'cambiarPassword']);
+export const auth = delegar('auth', ['registrar', 'ingresar', 'salir', 'sesion', 'recuperar', 'cambiarPassword', 'completarFicha']);
 export const miembros = delegar('miembros', ['actual', 'actualizar', 'listar', 'cambiarEstado', 'fichaEmergencia']);
 export const rodadas = delegar('rodadas', ['listar', 'crear', 'historialDe']);
 export const estadisticas = delegar('estadisticas', ['resumen']);

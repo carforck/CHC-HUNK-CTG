@@ -252,6 +252,19 @@ export const auth = {
     return ctx;
   },
 
+  /** Cuenta ya confirmada pero sin ficha (p. ej. confirmó en otro navegador): crea la ficha con la sesión actual. */
+  async completarFicha(datosFicha) {
+    const sb = await cliente();
+    const user = await usuarioActual(sb);
+    if (!user) throw new ErrorPortal(MENSAJES.sinSesion, 'sin_sesion');
+    const correo = String(user.email).toLowerCase();
+    const payload = miembroAPayload({ ...datosFicha, personal: { ...datosFicha.personal, correo } });
+    revisar(await sb.rpc('crear_mi_ficha', { p: payload }));
+    almacen.borrar(CLAVE_FICHA_PENDIENTE);
+    const miembro = await obtenerMiembro(sb, 'usuario_id', user.id);
+    return { usuario: { id: user.id, correo: user.email }, miembro };
+  },
+
   async salir() {
     const sb = await cliente();
     revisar(await sb.auth.signOut());
