@@ -207,16 +207,16 @@ const PASOS = {
     });
     e.placa = primero(d.placa, reglas.requerido, reglas.placaCO);
     e.color = primero(d.color, reglas.requerido);
+    // Documentos de la moto: opcionales al registrarse, se completan luego desde el panel.
     // El SOAT puede estar vencido al registrarse: el panel de líderes lo alerta.
-    e.soatVence = primero(d.soatVence, reglas.requerido, fechaValida);
+    e.soatVence = primero(d.soatVence, fechaValida);
     // La tecnomecánica es opcional: las motos nuevas no la necesitan los primeros 2 años.
     e.tecnoVence = primero(d.tecnoVence, fechaValida);
     e.licenciaCategoria = primero(
       d.licenciaCategoria,
-      reglas.requerido,
       enLista(OPCIONES.categoriasLicencia, 'Elige la categoría de tu licencia (A1 o A2)'),
     );
-    e.licenciaVence = primero(d.licenciaVence, reglas.requerido, fechaValida);
+    e.licenciaVence = primero(d.licenciaVence, fechaValida);
     return e;
   },
 
