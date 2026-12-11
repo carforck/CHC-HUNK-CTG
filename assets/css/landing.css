@@ -818,3 +818,29 @@ h2{ font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); }
 /* Sin rayita decorativa antes de los títulos pequeños */
 .eyebrow::before,.tema-claro .eyebrow::before{ content:none; display:none; }
 .eyebrow{ gap:0; }
+
+/* ===== Título del hero: efecto racing (velocidad, pasión, hermandad) ===== */
+.ed-hero__titulo span{ display:block; transform:skewX(-9deg); transform-origin:left bottom; }
+/* "RODAMOS": estelas de livery (rojo + morado) como trazos de velocidad */
+.ed-hero__titulo span:first-child{ color:#f4f1f7;
+  text-shadow:-.045em 0 0 rgba(227,58,58,.85), -.09em 0 0 rgba(86,52,167,.7); }
+/* "JUNTOS.": cromo con destello que barre las letras */
+.ed-hero__titulo .cromo{
+  background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat,
+             linear-gradient(180deg,#fff 0%,#EBE7EE 35%,#8d8297 52%,#f4f1f7 62%,#B2A2BB 100%);
+  background-size:250% 100%,100% 100%; background-position:200% 0,0 0;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(-.045em 0 0 rgba(227,58,58,.55)); }
+@keyframes chc-arranque{
+  0%{ transform:translateX(-70vw) skewX(-35deg); filter:blur(14px); opacity:0; }
+  60%{ transform:translateX(1.5vw) skewX(-3deg); filter:blur(0); opacity:1; }
+  80%{ transform:translateX(-.5vw) skewX(-12deg); }
+  100%{ transform:translateX(0) skewX(-9deg); } }
+@keyframes chc-destello{ 0%,55%{ background-position:200% 0,0 0; } 85%,100%{ background-position:-100% 0,0 0; } }
+@keyframes chc-estela{ 0%,100%{ text-shadow:-.045em 0 0 rgba(227,58,58,.85), -.09em 0 0 rgba(86,52,167,.7); }
+  50%{ text-shadow:-.07em 0 0 rgba(227,58,58,.85), -.14em 0 0 rgba(86,52,167,.6); } }
+@media (prefers-reduced-motion:no-preference){
+  .ed-hero__titulo span{ animation:chc-arranque .95s cubic-bezier(.2,.9,.25,1) both; }
+  .ed-hero__titulo span:first-child{ animation:chc-arranque .95s cubic-bezier(.2,.9,.25,1) both, chc-estela 2.4s ease-in-out 1.2s infinite; }
+  .ed-hero__titulo .cromo{ animation:chc-arranque .95s cubic-bezier(.2,.9,.25,1) .18s both, chc-destello 4s ease-in-out 1.4s infinite; }
+}
