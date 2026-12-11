@@ -1359,3 +1359,35 @@ html.js .maq__foto[data-giro] .maq__escena:focus-visible{ outline:2px solid var(
   .rc-piloto__escena{ -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%); mask-image:linear-gradient(180deg,#000 70%,transparent 100%); }
   .rc-piloto__nota{ left:20px; right:20px; bottom:12px; font-size:.6rem; }
 }
+
+/* ===== Fondos vivos + título del inicio que se repite (2026-12-11) ===== */
+.hero-pausa .ed-hero__titulo span, .hero-pausa .ed-hero__lema, .hero-pausa .hero__sub{ animation:none !important; }
+@keyframes chc-lema{ from{ opacity:0; transform:translateX(-40px) skewX(-12deg); filter:blur(6px); } to{ opacity:1; transform:none; filter:none; } }
+@media (prefers-reduced-motion:no-preference){
+  .ed-hero__lema{ animation:chc-lema .8s cubic-bezier(.2,.8,.2,1) .45s both; }
+  .ed-hero .hero__sub{ animation:chc-lema .8s cubic-bezier(.2,.8,.2,1) .6s both; }
+}
+
+.fx-sec{ position:relative; isolation:isolate; }
+.fx-fondo{ position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+/* Oscuras: dos luces (roja y morada tenue) que derivan despacio + grano de película */
+.fx-fondo--oscuro::before{ content:""; position:absolute; inset:-30%;
+  background:
+    radial-gradient(closest-side, rgba(227,58,58,.20), transparent 70%) 0 0 / 55% 55% no-repeat,
+    radial-gradient(closest-side, rgba(110,70,200,.13), transparent 70%) 100% 100% / 50% 50% no-repeat;
+  animation:fx-deriva 22s ease-in-out infinite alternate; animation-play-state:paused; }
+.fx-fondo--oscuro::after{ content:""; position:absolute; inset:-50%; opacity:.07; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:fx-grano 1.2s steps(6) infinite; animation-play-state:paused; }
+/* Claras: líneas de velocidad diagonales que corren + brillo rojo suave */
+.fx-fondo--claro::before{ content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(-62deg, transparent 0 46px, rgba(20,17,24,.035) 46px 48px, transparent 48px 140px);
+  background-size:300px 300px; animation:fx-velocidad 9s linear infinite; animation-play-state:paused; }
+.fx-fondo--claro::after{ content:""; position:absolute; width:60vw; height:60vw; right:-20vw; top:-20vw;
+  background:radial-gradient(closest-side, rgba(227,58,58,.10), transparent 70%);
+  animation:fx-deriva 26s ease-in-out infinite alternate; animation-play-state:paused; }
+.fx-on .fx-fondo::before, .fx-on .fx-fondo::after{ animation-play-state:running; }
+@keyframes fx-deriva{ 0%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(18%,10%) scale(1.15); } 100%{ transform:translate(-6%,22%) scale(.95); } }
+@keyframes fx-grano{ 0%{ transform:translate(0,0); } 20%{ transform:translate(-4%,3%); } 40%{ transform:translate(3%,-5%); } 60%{ transform:translate(-2%,6%); } 80%{ transform:translate(5%,1%); } 100%{ transform:translate(0,0); } }
+@keyframes fx-velocidad{ to{ background-position:300px 0; } }
+@media (prefers-reduced-motion:reduce){ .fx-fondo::before, .fx-fondo::after{ animation:none !important; } }

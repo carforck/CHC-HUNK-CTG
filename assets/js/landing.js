@@ -687,9 +687,8 @@
     });
     const io = new IntersectionObserver((entries, obs) => {
       entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('cortina--ok');
-        obs.unobserve(e.target);
+        // Se repite cada vez que el título vuelve a entrar en pantalla.
+        e.target.classList.toggle('cortina--ok', e.isIntersecting);
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
     titulos.forEach((h) => io.observe(h));
@@ -774,6 +773,8 @@
     initPointerFx();
     initCarrusel();
     initPiloto();
+    initFondosVivos();
+    initHeroRepite();
     initMaquinas();
     initCortina();
     initScrollSuave();
@@ -816,4 +817,31 @@ function initPiloto() {
   // Precarga las demás poses cuando la sección está cerca
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { imgs.forEach(pi => { const im = pi.querySelector('img'); im.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '600px' }).observe(sec);
   pintar();
+}
+
+/* Título y lema del inicio: la animación se repite cada vez que el hero vuelve a verse. */
+function initHeroRepite() {
+  const hero = document.querySelector('.ed-hero');
+  if (!hero || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let fuera = false;
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) { fuera = true; hero.classList.add('hero-pausa'); return; }
+    if (fuera) { hero.classList.add('hero-pausa'); void hero.offsetWidth; hero.classList.remove('hero-pausa'); fuera = false; }
+  }, { threshold: 0.05 }).observe(hero);
+}
+
+/* Fondos vivos: capa decorativa animada detrás del contenido; solo corre en pantalla. */
+function initFondosVivos() {
+  const sel = '.rc-oscuro:not(.rc-statement):not(.rc-pista), .rc-piloto, .tema-claro.seccion, .ed-comunidad, .faq';
+  const secs = [...document.querySelectorAll(sel)];
+  if (!secs.length) return;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach(e => e.target.classList.toggle('fx-on', e.isIntersecting)), { rootMargin: '100px' }) : null;
+  secs.forEach((sec) => {
+    const capa = document.createElement('span');
+    capa.className = 'fx-fondo ' + (sec.matches('.tema-claro, .faq') ? 'fx-fondo--claro' : 'fx-fondo--oscuro');
+    capa.setAttribute('aria-hidden', 'true');
+    sec.classList.add('fx-sec');
+    sec.prepend(capa);
+    if (io) io.observe(sec); else sec.classList.add('fx-on');
+  });
 }
